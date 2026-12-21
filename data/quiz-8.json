@@ -1,0 +1,58 @@
+{
+  "modul": 8,
+  "titel": "Värmeväxlare vid dellast",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Motströms: primär 80 till 45 °C, sekundär 35 till 55 °C. Vilken är ΔT<sub>lm</sub>?",
+      "alternativ": {
+        "A": "15,0 K",
+        "B": "16,4 K",
+        "C": "17,5 K",
+        "D": "25,0 K"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. ΔT1 = 25, ΔT2 = 10, (25 − 10)/ln 2,5 ≈ 16,4 K.",
+      "feedbackFel": "ΔT1 = Tp,in − Ts,ut = 25 K och ΔT2 = Tp,ut − Ts,in = 10 K."
+    },
+    {
+      "nr": 2,
+      "fraga": "KA<sub>ref</sub> = 20 kW/K vid 2,0 kg/s. Vad blir KA vid 1,0 kg/s med exponenten 0,4?",
+      "alternativ": {
+        "A": "10,0 kW/K",
+        "B": "13,2 kW/K",
+        "C": "15,2 kW/K",
+        "D": "20 kW/K"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. 20 · 0,5^0,4 ≈ 15,2 kW/K.",
+      "feedbackFel": "KA/KAref = (ṁ/ṁref)^0,4."
+    },
+    {
+      "nr": 3,
+      "fraga": "Vad blir utetemperaturen vid α = 0,75 i Fjärrby?",
+      "alternativ": {
+        "A": "−17 °C",
+        "B": "−12,8 °C",
+        "C": "5 °C",
+        "D": "−7,75 °C"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. Tute = 20 − 37 · 0,75 = −7,75 °C.",
+      "feedbackFel": "Använd α = (20 − Tute)/37."
+    },
+    {
+      "nr": 4,
+      "fraga": "Solver ger en lösning där primärvattnets utgående temperatur är lägre än sekundärsidans inloppstemperatur. Vad är rätt slutsats?",
+      "alternativ": {
+        "A": "Lösningen är fysikaliskt omöjlig och måste begränsas",
+        "B": "Lösningen är rimlig vid låg last",
+        "C": "KA är för högt",
+        "D": "Det är ett avrundningsfel"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. Primärvattnet kan inte kylas under sekundärsidans inlopp. Lägg till en begränsning eller ett bättre startvärde.",
+      "feedbackFel": "Värme går från varmt till kallt. ΔT2 måste vara positiv."
+    }
+  ]
+}

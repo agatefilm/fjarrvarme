@@ -1,0 +1,58 @@
+{
+  "modul": 7,
+  "titel": "Centralen och kunden",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Vad är primärsidan i en fjärrvärmecentral?",
+      "alternativ": {
+        "A": "Fjärrvärmenätets vatten",
+        "B": "Den varmaste kretsen",
+        "C": "Radiatorkretsen",
+        "D": "Tappvarmvattnet"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. Primärsidan är nätets vatten, sekundärsidan är byggnadens.",
+      "feedbackFel": "Primär och sekundär anger vems vatten det är, inte temperaturen."
+    },
+    {
+      "nr": 2,
+      "fraga": "I en tvåstegskopplad central, vad förvärmer kallvattnet i VVX1?",
+      "alternativ": {
+        "A": "Primärvatten direkt från nätet",
+        "B": "Primärvatten som har passerat radiatorväxlaren och VVX2",
+        "C": "Radiatorkretsens vatten",
+        "D": "En elpatron"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. Det redan avkylda primärvattnet kyls ytterligare mot kallvattnet.",
+      "feedbackFel": "Följ primärflödet i schemat: efter VVXR och VVX2 går det genom VVX1."
+    },
+    {
+      "nr": 3,
+      "fraga": "Ett nät har framledning 90 °C. Returen stiger från 45 till 55 °C vid samma effekt. Hur ändras flödet?",
+      "alternativ": {
+        "A": "Oförändrat",
+        "B": "Minskar cirka 22 %",
+        "C": "Ökar cirka 29 %",
+        "D": "Ökar 10 %"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. ΔT går från 45 till 35 K, flödet ökar med 45/35 ≈ 1,29.",
+      "feedbackFel": "Flödet är omvänt proportionellt mot ΔT."
+    },
+    {
+      "nr": 4,
+      "fraga": "Vilken åtgärd hos kunden sänker normalt returtemperaturen?",
+      "alternativ": {
+        "A": "Höja flödet i radiatorkretsen",
+        "B": "Stänga av VVX1",
+        "C": "Höja framledningen till radiatorerna",
+        "D": "Injustera radiatorsystemet"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. Ett injusterat system ger rätt flöde till varje radiator och lägre retur.",
+      "feedbackFel": "Högre flöde och temperatur ger varmare retur. Se sidan Returtemperaturens betydelse."
+    }
+  ]
+}

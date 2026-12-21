@@ -1,0 +1,58 @@
+{
+  "modul": 2,
+  "titel": "Marknad, miljö och framtid",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Fjärrby Energi vill få kunderna att sänka sin returtemperatur. Vilken del av prismodellen passar bäst?",
+      "alternativ": {
+        "A": "Höjt energipris",
+        "B": "Rabatt på sommarenergi",
+        "C": "Höjd fast avgift",
+        "D": "Returtemperaturbonus eller flödespremie"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. En bonus eller flödespremie kopplar priset till kundens temperaturdifferens.",
+      "feedbackFel": "Energipris och fast avgift säger inget om returtemperaturen. Se sidan Affärsidén och prismodellerna."
+    },
+    {
+      "nr": 2,
+      "fraga": "Varför är fjärrvärme ofta dyr att bygga ut till glesa villaområden?",
+      "alternativ": {
+        "A": "Distributionskostnaden per såld MWh blir hög",
+        "B": "Villor har högre värmebehov",
+        "C": "Villor kan inte ha fjärrvärmecentral",
+        "D": "Förlusterna minskar i glesa nät"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. Många meter rör per såld MWh ger hög kostnad.",
+      "feedbackFel": "Det handlar om värmetäthet. Förlusterna ökar dessutom i glesa nät."
+    },
+    {
+      "nr": 3,
+      "fraga": "Vad kännetecknar fjärde generationens fjärrvärme?",
+      "alternativ": {
+        "A": "Ånga som värmebärare",
+        "B": "Låga temperaturer och fler värmekällor",
+        "C": "Framledning över 120 °C",
+        "D": "Bara fossila bränslen"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. Lägre temperaturer gör det möjligt att ta in spillvärme och värmepumpar.",
+      "feedbackFel": "Ånga hör till första generationen. Se figuren om generationerna."
+    },
+    {
+      "nr": 4,
+      "fraga": "En datahall vill leverera spillvärme på 30 °C till ett nät med framledning 80 °C. Vad behövs normalt?",
+      "alternativ": {
+        "A": "Ingenting, värmen kan matas in direkt",
+        "B": "En ångturbin",
+        "C": "En värmepump som lyfter temperaturen",
+        "D": "En shuntventil hos datahallen"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. Värmen måste lyftas till nätets temperatur, oftast med värmepump.",
+      "feedbackFel": "Värme kan inte flyta från 30 till 80 °C av sig själv. Se sidan Miljö, generationer och framtid."
+    }
+  ]
+}

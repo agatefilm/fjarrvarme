@@ -1,0 +1,58 @@
+{
+  "modul": 11,
+  "titel": "Optimera värmetillförseln",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Bas: fast 1,2 Mkr/MW, rörlig 100 kr/MWh. Mellan: fast 0,6 Mkr/MW, rörlig 300 kr/MWh. Var ligger brytpunkten?",
+      "alternativ": {
+        "A": "3 000 h",
+        "B": "2 000 h",
+        "C": "6 000 h",
+        "D": "4 000 h"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. (1,2 − 0,6)/(300 − 100) · 10^6 = 3 000 h.",
+      "feedbackFel": "τ = skillnad i fast kostnad / skillnad i rörlig kostnad, med rätt enheter."
+    },
+    {
+      "nr": 2,
+      "fraga": "Vad gäller för en effektnivå som behövs 5 000 timmar per år, om brytpunkten bas/mellan är 3 000 h?",
+      "alternativ": {
+        "A": "Den ska tas av mellanlasten",
+        "B": "Den ska tas av baslasten",
+        "C": "Den ska tas av spetslasten",
+        "D": "Den ska inte täckas"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. Mer än τ timmar per år gör baslasten billigast.",
+      "feedbackFel": "Över brytpunkten vinner den anläggning som har lägst rörlig kostnad."
+    },
+    {
+      "nr": 3,
+      "fraga": "Flispriset stiger. Hur flyttar brytpunkten mellan bas (avfall) och mellan (flis)?",
+      "alternativ": {
+        "A": "Uppåt, mot fler timmar",
+        "B": "Den ändras inte",
+        "C": "Nedåt, mot färre timmar",
+        "D": "Den försvinner"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. Större skillnad i rörlig kostnad ger lägre τ, och baslasten tar mer effekt.",
+      "feedbackFel": "Nämnaren c2 − c1 växer när flispriset stiger."
+    },
+    {
+      "nr": 4,
+      "fraga": "Ett bolag har 30 MW mer spetseffekt än optimeringen kräver. Vilken är den rimligaste förklaringen?",
+      "alternativ": {
+        "A": "Räknefel",
+        "B": "Brytpunkterna är fel",
+        "C": "Spetslast är billigast",
+        "D": "Reserv för haverier och extremt kalla dagar"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. Leveranssäkerhet kräver reserv.",
+      "feedbackFel": "Läs om effektreserv på sidan Känslighet och verklighet."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "modul": 10,
+  "titel": "Produktion och ekonomi",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Vilken är annuitetsfaktorn för kalkylränta 8 % och 15 år?",
+      "alternativ": {
+        "A": "0,0667",
+        "B": "0,1500",
+        "C": "0,0800",
+        "D": "0,1168"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. 0,08 · 1,08^15/(1,08^15 − 1) ≈ 0,1168.",
+      "feedbackFel": "a = r(1+r)^n/((1+r)^n − 1). Att bara dela med 15 glömmer räntan."
+    },
+    {
+      "nr": 2,
+      "fraga": "En anläggning kostar 12 Mkr/MW och a = 0,1. Bränslet kostar 250 kr/MWh. Vad är årskostnaden per MW vid 4 000 h drift?",
+      "alternativ": {
+        "A": "2,2 Mkr",
+        "B": "1,2 Mkr",
+        "C": "1,0 Mkr",
+        "D": "13,0 Mkr"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. 1,2 + 250 · 4 000/10^6 = 1,2 + 1,0 = 2,2 Mkr.",
+      "feedbackFel": "K = a · I + c · t, med c i Mkr/MWh."
+    },
+    {
+      "nr": 3,
+      "fraga": "Avfall kostar 200 kr/ton att hantera och har värmevärdet 9 MJ/kg. Vad blir kostnaden per MWh?",
+      "alternativ": {
+        "A": "22 kr/MWh",
+        "B": "80 kr/MWh",
+        "C": "200 kr/MWh",
+        "D": "1 800 kr/MWh"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. 9 MJ/kg = 2,5 MWh/ton, och 200/2,5 = 80 kr/MWh.",
+      "feedbackFel": "Räkna om värmevärdet till MWh per ton: 9 · 1000/3600."
+    },
+    {
+      "nr": 4,
+      "fraga": "Vad motsvarar arean under ett varaktighetsdiagram?",
+      "alternativ": {
+        "A": "Installerad effekt",
+        "B": "Utnyttjningstiden",
+        "C": "Årets värmeenergi",
+        "D": "Medeltemperaturen"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. Effekt gånger tid ger energi.",
+      "feedbackFel": "MW på y-axeln och timmar på x-axeln ger MWh."
+    }
+  ]
+}

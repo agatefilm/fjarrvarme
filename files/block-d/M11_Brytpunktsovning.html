@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Övning: annuitet och brytpunkter · A234TG</title>
+<style>
+:root{--norrsken:#152938;--kant:#D0D4D7;--ok:#E6EBDE;--fel:#E9D8D8;--info:#D1DAE1}
+main{font-family:Arial,Helvetica,sans-serif;color:var(--norrsken);max-width:780px;margin:auto;padding:16px}
+.br-kort{border:1px solid var(--kant);border-radius:12px;padding:16px 18px;background:#fff;margin:0 0 14px}
+.br-data{background:var(--info);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.br-rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.br-rad label{flex:1 1 320px}
+.br-rad input{width:130px;padding:8px 10px;border:1px solid var(--kant);border-radius:8px;font:inherit}
+.br-rad button{padding:8px 14px;border:0;border-radius:8px;background:var(--norrsken);color:#fff;font:inherit;cursor:pointer}
+.br-rad button:focus-visible,.br-rad input:focus-visible{outline:3px solid #476D88;outline-offset:2px}
+.br-fb{min-height:1.4em;margin:4px 0 0;padding:6px 10px;border-radius:8px}
+.br-fb.ratt{background:var(--ok)}
+.br-fb.fel{background:var(--fel)}
+</style>
+</head>
+<body>
+<main>
+  <div class="br-kort">
+    <h3>Övning: annuitet och brytpunkter</h3>
+    <div class="br-data">Kalkylränta <strong>7 %</strong>, livslängd <strong>20 år</strong>. Bas: 18 Mkr/MW och 120 kr/MWh. Mellan: 9 Mkr/MW och 320 kr/MWh. Spets: 4 Mkr/MW och 1 050 kr/MWh.</div>
+    <div id="br-fragor"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var F = [{"fraga": "Annuitetsfaktorn a", "svar": 0.09439, "tol": 0.01, "ratt": "a = 0,07 · 1,07<sup>20</sup>/(1,07<sup>20</sup> − 1) ≈ 0,0944.", "tips": "a = r(1 + r)<sup>n</sup>/((1 + r)<sup>n</sup> − 1)."}, {"fraga": "Basens fasta kostnad i Mkr per MW och år", "svar": 1.6991, "tol": 0.015, "ratt": "0,0944 · 18 ≈ 1,70 Mkr.", "tips": "Fast kostnad = a · I."}, {"fraga": "Brytpunkt bas/mellan i timmar", "svar": 4248.0, "tol": 0.02, "ratt": "τ = a(18 − 9)/(320 − 120) · 10<sup>6</sup> ≈ 4 248 h.", "tips": "Skillnad i fast kostnad delat med skillnad i rörlig kostnad. Räkna kr/MWh om till Mkr/MWh."}, {"fraga": "Brytpunkt mellan/spets i timmar", "svar": 647.0, "tol": 0.02, "ratt": "τ = a(9 − 4)/(1 050 − 320) · 10<sup>6</sup> ≈ 647 h.", "tips": "Samma metod med mellan och spets."}];
+  var box = document.getElementById("br-fragor");
+  F.forEach(function (q, i) {
+    var rad = document.createElement("div"); rad.className = "br-rad";
+    var id = "br-in" + i;
+    var lab = document.createElement("label"); lab.setAttribute("for", id); lab.innerHTML = (i + 1) + ". " + q.fraga;
+    var inp = document.createElement("input"); inp.id = id; inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Kontrollera";
+    var fb = document.createElement("p"); fb.className = "br-fb"; fb.setAttribute("role", "status"); fb.setAttribute("aria-live", "polite");
+    function kolla() {
+      var v = parseFloat(String(inp.value).replace(/\s/g, "").replace(",", "."));
+      if (isNaN(v)) { fb.className = "br-fb fel"; fb.textContent = "Skriv ett tal, till exempel 2761 eller 0,97."; return; }
+      var ok = Math.abs(v - q.svar) <= Math.abs(q.svar) * q.tol;
+      fb.className = "br-fb " + (ok ? "ratt" : "fel");
+      fb.innerHTML = ok ? "Rätt. " + q.ratt : "Inte riktigt. " + q.tips;
+    }
+    b.addEventListener("click", kolla);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") kolla(); });
+    rad.appendChild(lab); rad.appendChild(inp); rad.appendChild(b);
+    box.appendChild(rad); box.appendChild(fb);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "modul": 13,
+  "titel": "Systemet som helhet",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Returen i ett nät sjunker så att flödet minskar med 10 %. Ungefär hur mycket minskar pumpeffekten i samma nät?",
+      "alternativ": {
+        "A": "10 %",
+        "B": "19 %",
+        "C": "27 %",
+        "D": "50 %"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. 0,9^3 ≈ 0,73, alltså cirka 27 % lägre.",
+      "feedbackFel": "Pumpeffekt är ungefär proportionell mot flödet i kubik i ett givet nät."
+    },
+    {
+      "nr": 2,
+      "fraga": "En lösning anger α = 1,8 för ett biobränsleeldat ångkraftvärmeverk. Vad är troligast?",
+      "alternativ": {
+        "A": "Verket har ovanligt hög elverkningsgrad",
+        "B": "Värdet är normalt",
+        "C": "Pannan har rökgaskondensering",
+        "D": "El och värme har bytt plats i kvoten"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. Ångkraftvärmeverk har α klart under 1.",
+      "feedbackFel": "Jämför med tumregeln i Modul 4: α ofta 0,3 till 0,5."
+    },
+    {
+      "nr": 3,
+      "fraga": "Vilken koppling mellan projekten är korrekt?",
+      "alternativ": {
+        "A": "Lägre returtemperatur ger mer rökgaskondensering",
+        "B": "Högre returtemperatur ger mindre pumpenergi",
+        "C": "Brytpunkterna påverkas inte av bränslepriset",
+        "D": "Tvåstegskoppling höjer returtemperaturen"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. Kallare retur kyler rökgaserna mer.",
+      "feedbackFel": "Se sidan Koppla ihop systemet."
+    },
+    {
+      "nr": 4,
+      "fraga": "I en granskning hittar du att ΔT<sub>2</sub> är negativ i en motströmsväxlare. Vad är rätt slutsats?",
+      "alternativ": {
+        "A": "Växlaren är medströms",
+        "B": "Temperaturerna är parade fel eller lösningen är omöjlig",
+        "C": "KA är negativt",
+        "D": "Effekten är negativ"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. En negativ temperaturdifferens kan inte driva värme i rätt riktning.",
+      "feedbackFel": "Kontrollera att ΔT1 = Tp,in − Ts,ut och ΔT2 = Tp,ut − Ts,in."
+    }
+  ]
+}

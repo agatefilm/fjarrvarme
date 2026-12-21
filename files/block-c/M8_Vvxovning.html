@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Övning: värmeväxlare och radiatorkrets · A234TG</title>
+<style>
+:root{--norrsken:#152938;--kant:#D0D4D7;--ok:#E6EBDE;--fel:#E9D8D8;--info:#D1DAE1}
+main{font-family:Arial,Helvetica,sans-serif;color:var(--norrsken);max-width:780px;margin:auto;padding:16px}
+.vv-kort{border:1px solid var(--kant);border-radius:12px;padding:16px 18px;background:#fff;margin:0 0 14px}
+.vv-data{background:var(--info);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.vv-rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.vv-rad label{flex:1 1 320px}
+.vv-rad input{width:130px;padding:8px 10px;border:1px solid var(--kant);border-radius:8px;font:inherit}
+.vv-rad button{padding:8px 14px;border:0;border-radius:8px;background:var(--norrsken);color:#fff;font:inherit;cursor:pointer}
+.vv-rad button:focus-visible,.vv-rad input:focus-visible{outline:3px solid #476D88;outline-offset:2px}
+.vv-fb{min-height:1.4em;margin:4px 0 0;padding:6px 10px;border-radius:8px}
+.vv-fb.ratt{background:var(--ok)}
+.vv-fb.fel{background:var(--fel)}
+</style>
+</head>
+<body>
+<main>
+  <div class="vv-kort">
+    <h3>Övning: värmeväxlare och radiatorkrets</h3>
+    <div class="vv-data">En motströmsväxlare överför <strong>300 kW</strong> med primärsidan 95 till 50 °C och sekundärsidan 40 till 65 °C. KA följer (ṁ<sub>p</sub>/ṁ<sub>p,ref</sub>)<sup>0,4</sup>. För radiatorfrågorna gäller Fjärrbys formler med α = 0,4.</div>
+    <div id="vv-fragor"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var F = [{"fraga": "ΔT<sub>lm</sub> i K", "svar": 18.2, "tol": 0.01, "ratt": "ΔT<sub>1</sub> = 30 K, ΔT<sub>2</sub> = 10 K, ΔT<sub>lm</sub> = 20/ln 3 ≈ 18,2 K.", "tips": "Motströms: ΔT<sub>1</sub> = T<sub>p,in</sub> − T<sub>s,ut</sub>, ΔT<sub>2</sub> = T<sub>p,ut</sub> − T<sub>s,in</sub>."}, {"fraga": "KA<sub>ref</sub> i kW/K", "svar": 16.48, "tol": 0.015, "ratt": "KA = 300/18,2 ≈ 16,5 kW/K.", "tips": "KA = P / ΔT<sub>lm</sub>."}, {"fraga": "Primärflödet ṁ<sub>p,ref</sub> i kg/s", "svar": 1.595, "tol": 0.015, "ratt": "300/(4,18 · 45) ≈ 1,59 kg/s.", "tips": "Använd primärsidans temperaturdifferens, 95 − 50."}, {"fraga": "KA i kW/K när primärflödet är 1,0 kg/s", "svar": 13.67, "tol": 0.02, "ratt": "16,5 · (1,0/1,59)<sup>0,4</sup> ≈ 13,7 kW/K.", "tips": "Multiplicera KA<sub>ref</sub> med flödeskvoten upphöjt till 0,4."}, {"fraga": "T<sub>s,rad</sub> i °C vid α = 0,4", "svar": 39.22, "tol": 0.01, "ratt": "20 + 40 · 0,4<sup>0,8</sup> ≈ 39,2 °C.", "tips": "1/n = 1/1,25 = 0,8."}, {"fraga": "T<sub>r,rad</sub> i °C vid α = 0,4", "svar": 31.22, "tol": 0.01, "ratt": "39,2 − 20 · 0,4 ≈ 31,2 °C.", "tips": "T<sub>r,rad</sub> = T<sub>s,rad</sub> − 20 · α."}, {"fraga": "Primär framledning T<sub>s,p</sub> i °C vid α = 0,4", "svar": 65, "tol": 0.01, "ratt": "T<sub>ute</sub> = 20 − 37 · 0,4 = 5,2 °C, alltså 65 °C.", "tips": "Räkna först ut T<sub>ute</sub> och använd sedan framledningskurvan."}];
+  var box = document.getElementById("vv-fragor");
+  F.forEach(function (q, i) {
+    var rad = document.createElement("div"); rad.className = "vv-rad";
+    var id = "vv-in" + i;
+    var lab = document.createElement("label"); lab.setAttribute("for", id); lab.innerHTML = (i + 1) + ". " + q.fraga;
+    var inp = document.createElement("input"); inp.id = id; inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Kontrollera";
+    var fb = document.createElement("p"); fb.className = "vv-fb"; fb.setAttribute("role", "status"); fb.setAttribute("aria-live", "polite");
+    function kolla() {
+      var v = parseFloat(String(inp.value).replace(/\s/g, "").replace(",", "."));
+      if (isNaN(v)) { fb.className = "vv-fb fel"; fb.textContent = "Skriv ett tal, till exempel 2761 eller 0,97."; return; }
+      var ok = Math.abs(v - q.svar) <= Math.abs(q.svar) * q.tol;
+      fb.className = "vv-fb " + (ok ? "ratt" : "fel");
+      fb.innerHTML = ok ? "Rätt. " + q.ratt : "Inte riktigt. " + q.tips;
+    }
+    b.addEventListener("click", kolla);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") kolla(); });
+    rad.appendChild(lab); rad.appendChild(inp); rad.appendChild(b);
+    box.appendChild(rad); box.appendChild(fb);
+  });
+})();
+</script>
+</body>
+</html>

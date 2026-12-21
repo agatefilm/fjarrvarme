@@ -1,0 +1,58 @@
+{
+  "modul": 4,
+  "titel": "Kraftvärmens teknik",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Ett kraftvärmeverk producerar 30 MW el och 75 MW fjärrvärme. Vilket är alfavärdet?",
+      "alternativ": {
+        "A": "2,5",
+        "B": "0,4",
+        "C": "0,29",
+        "D": "0,71"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. α = 30/75 = 0,4.",
+      "feedbackFel": "α = Pel/Qfv, alltså el delat med värme."
+    },
+    {
+      "nr": 2,
+      "fraga": "Samma verk förbrukar 120 MW bränsle. Vilken är totalverkningsgraden?",
+      "alternativ": {
+        "A": "0,63",
+        "B": "0,25",
+        "C": "0,88",
+        "D": "1,14"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. (30 + 75)/120 = 0,875.",
+      "feedbackFel": "ηtot = (Pel + Qfv)/Qbr."
+    },
+    {
+      "nr": 3,
+      "fraga": "I ett blandkondensverk ökar fjärrvärmen från 40 till 50 MW, och elen minskar från 28 till 26,5 MW. Vilken är den specifika elförlusten?",
+      "alternativ": {
+        "A": "0,06",
+        "B": "0,53",
+        "C": "1,5",
+        "D": "0,15"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. ζ = 1,5/10 = 0,15.",
+      "feedbackFel": "ζ = ΔPel/ΔQfv = (28 − 26,5)/(50 − 40)."
+    },
+    {
+      "nr": 4,
+      "fraga": "Varför ökar rökgaskondenseringens värmeutbyte när fjärrvärmereturen blir kallare?",
+      "alternativ": {
+        "A": "Rökgaserna kan kylas längre under daggpunkten",
+        "B": "Bränslet blir torrare",
+        "C": "Turbinen ger mer el",
+        "D": "Pannan får högre tryck"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. Mer vattenånga kondenserar när rökgaserna kyls till lägre temperatur.",
+      "feedbackFel": "Kondensering kräver att gaserna kyls under daggpunkten, och det styrs av returvattnets temperatur."
+    }
+  ]
+}

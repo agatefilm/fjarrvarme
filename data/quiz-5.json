@@ -1,0 +1,58 @@
+{
+  "modul": 5,
+  "titel": "Räkna på kraftvärmeverket",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Ånga expanderar isentropt till ett tryck där s<sub>1</sub> är större än s<sub>g</sub>. Vad gäller för sluttillståndet?",
+      "alternativ": {
+        "A": "Fuktig ånga",
+        "B": "Mättad vätska",
+        "C": "Överhettad ånga",
+        "D": "Underkyld vätska"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. Entropin är högre än för mättad ånga, alltså överhettat.",
+      "feedbackFel": "Jämför s1 med sf och sg vid utloppstrycket."
+    },
+    {
+      "nr": 2,
+      "fraga": "h<sub>1</sub> = 3 400 kJ/kg, h<sub>2s</sub> = 2 800 kJ/kg och η<sub>s</sub> = 0,90. Vad blir h<sub>2</sub>?",
+      "alternativ": {
+        "A": "2 740 kJ/kg",
+        "B": "3 060 kJ/kg",
+        "C": "2 733 kJ/kg",
+        "D": "2 860 kJ/kg"
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. h2 = 3 400 − 0,90 · 600 = 2 860 kJ/kg.",
+      "feedbackFel": "h2 = h1 − ηs · (h1 − h2s). Att dela med ηs är ett vanligt fel."
+    },
+    {
+      "nr": 3,
+      "fraga": "15 kg/s ånga ger entalpifallet 500 kJ/kg i en turbin med generatorverkningsgrad 0,97. Vilken är eleffekten?",
+      "alternativ": {
+        "A": "7,3 MW",
+        "B": "7,5 MW",
+        "C": "7 275 MW",
+        "D": "0,73 MW"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. 0,97 · 15 · 500 = 7 275 kW ≈ 7,3 MW.",
+      "feedbackFel": "kg/s gånger kJ/kg ger kW. Glöm inte generatorverkningsgraden."
+    },
+    {
+      "nr": 4,
+      "fraga": "I en matarvattentank blandas avtappningsånga med kondensat. Vad bestämmer du med energibalansen?",
+      "alternativ": {
+        "A": "Pannans verkningsgrad",
+        "B": "Avtappningsflödet",
+        "C": "Generatorns verkningsgrad",
+        "D": "Fjärrvärmens returtemperatur"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. Utgående tillstånd är känt, så energibalansen ger hur mycket ånga som behövs.",
+      "feedbackFel": "Tanken har kända tillstånd in och ut. Det okända är flödet."
+    }
+  ]
+}

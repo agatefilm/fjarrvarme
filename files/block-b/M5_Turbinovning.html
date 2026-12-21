@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Övning: turbin 60 bar till 4 bar · A234TG</title>
+<style>
+:root{--norrsken:#152938;--kant:#D0D4D7;--ok:#E6EBDE;--fel:#E9D8D8;--info:#D1DAE1}
+main{font-family:Arial,Helvetica,sans-serif;color:var(--norrsken);max-width:780px;margin:auto;padding:16px}
+.tu-kort{border:1px solid var(--kant);border-radius:12px;padding:16px 18px;background:#fff;margin:0 0 14px}
+.tu-data{background:var(--info);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.tu-rad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tu-rad label{flex:1 1 320px}
+.tu-rad input{width:130px;padding:8px 10px;border:1px solid var(--kant);border-radius:8px;font:inherit}
+.tu-rad button{padding:8px 14px;border:0;border-radius:8px;background:var(--norrsken);color:#fff;font:inherit;cursor:pointer}
+.tu-rad button:focus-visible,.tu-rad input:focus-visible{outline:3px solid #476D88;outline-offset:2px}
+.tu-fb{min-height:1.4em;margin:4px 0 0;padding:6px 10px;border-radius:8px}
+.tu-fb.ratt{background:var(--ok)}
+.tu-fb.fel{background:var(--fel)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tu-kort">
+    <h3>Övning: turbin 60 bar till 4 bar</h3>
+    <div class="tu-data">Ånga med <strong>60 bar och 450 °C</strong> (h<sub>1</sub> = 3 302,8 kJ/kg, s<sub>1</sub> = 6,7216 kJ/(kg·K)) expanderar till <strong>4 bar</strong>. η<sub>s</sub> = 0,85, ṁ = 12 kg/s, η<sub>g</sub> = 0,97. Vid 4 bar: s<sub>f</sub> = 1,7766, s<sub>g</sub> = 6,8954 kJ/(kg·K), h<sub>f</sub> = 604,7, h<sub>g</sub> = 2 738,1 kJ/kg.</div>
+    <div id="tu-fragor"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var F = [{"fraga": "Ånghalten x<sub>2s</sub> efter isentrop expansion (0 till 1)", "svar": 0.966, "tol": 0.01, "ratt": "x<sub>2s</sub> = (s<sub>1</sub> − s<sub>f</sub>)/(s<sub>g</sub> − s<sub>f</sub>) ≈ 0,966.", "tips": "Sätt s<sub>2s</sub> = s<sub>1</sub> och interpolera mellan s<sub>f</sub> och s<sub>g</sub>."}, {"fraga": "h<sub>2s</sub> i kJ/kg", "svar": 2665.6, "tol": 0.004, "ratt": "h<sub>2s</sub> = h<sub>f</sub> + x · (h<sub>g</sub> − h<sub>f</sub>) ≈ 2 666 kJ/kg.", "tips": "Använd ånghalten från fråga 1."}, {"fraga": "h<sub>2</sub> i kJ/kg (verkligt sluttillstånd)", "svar": 2761.2, "tol": 0.004, "ratt": "h<sub>2</sub> = h<sub>1</sub> − 0,85 · (h<sub>1</sub> − h<sub>2s</sub>) ≈ 2 761 kJ/kg. Det ligger över h<sub>g</sub>, så ångan är svagt överhettad.", "tips": "Multiplicera entalpifallet med η<sub>s</sub>, dela inte."}, {"fraga": "Specifikt arbete h<sub>1</sub> − h<sub>2</sub> i kJ/kg", "svar": 541.6, "tol": 0.015, "ratt": "Cirka 542 kJ/kg.", "tips": "Ta skillnaden mellan h<sub>1</sub> och ditt h<sub>2</sub>."}, {"fraga": "Eleffekt i MW", "svar": 6.304, "tol": 0.02, "ratt": "P<sub>el</sub> = 0,97 · 12 · 542 kW ≈ 6,30 MW.", "tips": "kg/s · kJ/kg ger kW. Dela med 1 000 för MW och glöm inte η<sub>g</sub>."}];
+  var box = document.getElementById("tu-fragor");
+  F.forEach(function (q, i) {
+    var rad = document.createElement("div"); rad.className = "tu-rad";
+    var id = "tu-in" + i;
+    var lab = document.createElement("label"); lab.setAttribute("for", id); lab.innerHTML = (i + 1) + ". " + q.fraga;
+    var inp = document.createElement("input"); inp.id = id; inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Kontrollera";
+    var fb = document.createElement("p"); fb.className = "tu-fb"; fb.setAttribute("role", "status"); fb.setAttribute("aria-live", "polite");
+    function kolla() {
+      var v = parseFloat(String(inp.value).replace(/\s/g, "").replace(",", "."));
+      if (isNaN(v)) { fb.className = "tu-fb fel"; fb.textContent = "Skriv ett tal, till exempel 2761 eller 0,97."; return; }
+      var ok = Math.abs(v - q.svar) <= Math.abs(q.svar) * q.tol;
+      fb.className = "tu-fb " + (ok ? "ratt" : "fel");
+      fb.innerHTML = ok ? "Rätt. " + q.ratt : "Inte riktigt. " + q.tips;
+    }
+    b.addEventListener("click", kolla);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") kolla(); });
+    rad.appendChild(lab); rad.appendChild(inp); rad.appendChild(b);
+    box.appendChild(rad); box.appendChild(fb);
+  });
+})();
+</script>
+</body>
+</html>
