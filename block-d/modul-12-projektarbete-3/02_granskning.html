@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 12 · Sida 2 av 3 · Projektarbete 3</div>
       <h1>D6: Granska en AI-lösning</h1>
       <p class="lead">En AI har räknat kostnadsfunktioner och brytpunkter. Hitta, förklara och rätta felen.</p>
-      <div class="badges"><span class="badge">cirka 25 minuter</span><span class="badge">Delmål D6</span><span class="badge">Bilaga till inlämningen</span></div>
+      <div class="badges"><span class="badge">cirka 35 minuter</span><span class="badge">Delmål D6</span><span class="badge">Del av inlämningen</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -29,9 +29,17 @@
 <div class="notebox"><h3>AI-genererad lösning (oredigerad)</h3><ol><li>”Annuitetsfaktor: 1/20 = 0,05, eftersom investeringen fördelas på 20 år.”</li><li>”Avfallets rörliga kostnad: 300 kr/ton och 10 MJ/kg ger 300/10 = 30 kr/MWh.”</li><li>”Spetsgruppens rörliga kostnad: (400 + 1 000 + 1 000 + 1 200)/4 = 900 kr/MWh.”</li><li>”Brytpunkt bas/mellan: (20 · 0,05 − 10 · 0,05)/(300 − 30) · 10<sup>6</sup> ≈ 1 850 h.”</li><li>”Baslasten ska därför köras 1 850 timmar per år.”</li></ol></div>
 </div>
 <div class="panel">
-<h2>Din uppgift</h2>
-<ol><li>Markera varje rad som rätt eller fel.</li><li>Förklara varje fel och hur du upptäckte det.</li><li>Rätta och ange korrekta värden.</li><li>Skriv granskningen på högst en halv sida och lägg den som bilaga.</li></ol>
+<h2>Del A: granska den givna lösningen</h2>
+<p>Ha din egen modell öppen. Granskningen bygger på att du redan har gjort D2 och D3.</p>
+<ol><li>Markera varje rad som rätt eller fel.</li><li>Förklara varje fel och hur du upptäckte det, med en rimlighetskontroll från delmålstabellen.</li><li>Rätta och ange var i din modell det rätta värdet finns.</li><li>Fyll i del A i granskningsprotokollet.</li></ol>
 <div class="notebox facit"><h3>Jämför med facit</h3><details><summary>Öppna facit efter att du har försökt själv</summary><ul><li><strong>Rad 1: fel.</strong> Räntan saknas. a = 0,1 · 1,1<sup>20</sup>/(1,1<sup>20</sup> − 1) ≈ 0,1175.</li><li><strong>Rad 2: enhetsfel.</strong> 10 MJ/kg = 2,78 MWh/ton, så 300/2,78 ≈ 108 kr/MWh.</li><li><strong>Rad 3: fel medelvärde.</strong> Uppgiften kräver effektviktat medelvärde: (15 · 400 + 30 · 1 000 + 20 · 1 000 + 49 · 1 200)/114 ≈ 1 007 kr/MWh. Oljan har stor effekt och ska väga tyngre.</li><li><strong>Rad 4: följdfel.</strong> Med rätt värden: (20 − 10) · 0,1175/(300 − 108) · 10<sup>6</sup> ≈ 6 120 h.</li><li><strong>Rad 5: begreppsfel.</strong> Brytpunkten är inte drifttiden. Baslasten körs alla timmar där dess effekt behövs, i Fjärrby året runt. Brytpunkten anger upp till vilken effekt baslasten ska byggas.</li></ul></details></div>
+</div>
+<div class="panel">
+<h2>Del B: granska ditt eget AI-svar</h2>
+<p>Be Copilot lösa ett avgränsat steg, till exempel energin för baslasten ur CSV-filen eller tolkningen av brytpunkten. Använd ditt HB-konto. Ett exempel på en fråga:</p>
+<div class="notebox"><h3>Exempel på fråga till Copilot</h3><p>”Jag har ett varaktighetsdiagram med 8 760 timvärden och en brytpunkt mellan bas- och mellanlast på 6 120 h. Hur stor effekt ska baslasten ha, hur många timmar körs den och hur stor energi producerar den? Förklara metoden.”</p></div>
+<ol><li>Läs svaret och markera varje påstående och värde.</li><li>Jämför med din modell och med rimlighetskontrollerna i delmålstabellen.</li><li>Kontrollera särskilt: att effekten läses av vid τ, att baslasten körs alla timmar där den behövs och att energin är en area och inte effekt gånger τ.</li><li>Fyll i del B i protokollet. Även ett helt korrekt AI-svar ska granskas: skriv då hur du kontrollerade det.</li></ol>
+<div class="notebox warn"><h3>Kom ihåg</h3><div>Skriv inte in personuppgifter. Uppgiftens data är fiktiva och får användas.</div></div>
 </div>
   </div>
 </main>
