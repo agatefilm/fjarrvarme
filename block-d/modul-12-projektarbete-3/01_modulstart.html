@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 12 · Projektarbete 3: Optimera Fjärrbys värmetillförsel | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_granskning.html">2</a><a href="03_tavelredovisning.html">3</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 12 · Sida 1 av 3 · Projektarbete 3</div>
+      <h1>Projektarbete 3: Optimera Fjärrbys värmetillförsel</h1>
+      <p class="lead">Du bestämmer hur Fjärrbys anläggningar ska fördela värmeproduktionen för lägsta årskostnad och jämför med den effekt som faktiskt finns installerad. Projektet examinerar lärandemål 2.3 och 2.4.</p>
+      <div class="badges"><span class="badge">Bedömning: U/G</span><span class="badge">Lämnas in i Canvas</span><span class="badge">Kursmål 2.3, 2.4</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="wrap"><p class="btnrow"><a class="btn full" href="#" data-canvas="inlamning_3">Lämna in Projektarbete 3 i Canvas →</a></p></div>
+<div class="panel">
+<h2>Innan du börjar</h2>
+<ul><li><strong>Koppling till kursplanen.</strong> Lärandemål 2.3 (optimera värmetillförsel baserat på ekonomisk analys) och 2.4 (bedöma rimlighet). 1,5 hp, U/G.</li><li><strong>Arbetsform.</strong> Enskilt eller i par. Redovisningen är individuell.</li><li><strong>AI.</strong> Tillåtet, med AI-deklaration.</li></ul>
+<div class="notebox warn"><h3>Viktigt</h3><div>Allt i inlämningen ska du kunna förklara vid tavlan utan hjälpmedel.</div></div>
+</div>
+<div class="panel">
+<h2>Fjärrbys produktionspark</h2>
+<div class="tablewrap"><table class="data"><caption>Anläggningar</caption><thead><tr><th scope="col">Typ</th><th scope="col">Bränsle</th><th scope="col">Installerad effekt</th><th scope="col">Produkter</th></tr></thead><tbody><tr><th scope="row">Baslast</th><td>Avfall</td><td>2 × 20 MW + 8 MW rökgaskondensering</td><td>Värme och el</td></tr><tr><th scope="row">Mellanlast</th><td>Flis</td><td>2 × 50 MW</td><td>Värme och el</td></tr><tr><th scope="row">Spetslast</th><td>Pellets</td><td>15 MW</td><td>Värme</td></tr><tr><th scope="row">Spetslast</th><td>Bioolja</td><td>30 MW</td><td>Värme</td></tr><tr><th scope="row">Spetslast</th><td>Bioolja</td><td>20 MW</td><td>Värme</td></tr><tr><th scope="row">Spetslast</th><td>Olja</td><td>2 × 24,5 MW</td><td>Värme</td></tr></tbody></table></div>
+<div class="tablewrap"><table class="data"><caption>Ekonomiska data</caption><thead><tr><th scope="col">Storhet</th><th scope="col">Värde</th></tr></thead><tbody><tr><th scope="row">Investering avfallspanna</th><td>20 Mkr/MW</td></tr><tr><th scope="row">Investering biopanna (flis)</th><td>10 Mkr/MW</td></tr><tr><th scope="row">Investering spetspannor (genomsnitt)</th><td>5 Mkr/MW</td></tr><tr><th scope="row">Avfall</th><td>300 kr/ton inklusive avgifter, värmevärde 10 MJ/kg</td></tr><tr><th scope="row">Flis</th><td>300 kr/MWh</td></tr><tr><th scope="row">Pellets</th><td>400 kr/MWh</td></tr><tr><th scope="row">Bioolja</th><td>1 000 kr/MWh</td></tr><tr><th scope="row">Olja</th><td>1 200 kr/MWh</td></tr><tr><th scope="row">Kalkylränta</th><td>10 %</td></tr><tr><th scope="row">Ekonomisk livslängd</th><td>20 år</td></tr></tbody></table></div>
+<div class="notebox info"><h3>Förenklingar</h3><ul><li>Spetsanläggningarna slås ihop till en grupp. Använd ett <strong>effektviktat</strong> medelvärde av deras rörliga kostnader.</li><li>Bränslekostnaden per MWh värme räknas utan pannverkningsgrad, och elintäkter tas inte med i grundfallet.</li><li>Andra antaganden ska motiveras i PM:en.</li></ul></div>
+<figure class="fig"><img src="../../img/P3_varaktighet_fjarrby.png" alt="Fjärrbys varaktighetsdiagram" loading="lazy"><figcaption>Figur: Fjärrbys värmebehov sorterat som varaktighetsdiagram.</figcaption></figure>
+<p><a class="btn small" href="../../files/block-d/P3_Varaktighet_Fjarrby.csv" download>Ladda ner varaktighetsdata (CSV, 8 760 timmar)</a> Filen har en rad per timme, sorterad från högst till lägst effekt. Använd den i stället för att läsa av kurvan.</p>
+</div>
+<div class="panel">
+<h2>Resultat</h2>
+<ul><li>Linjära kostnadsfunktioner, i diagram, för bas, mellan och spets.</li><li>Brytpunkter och optimal fördelning av effekt och energi.</li><li>Jämförelse mellan optimal och installerad effekt för varje grupp.</li><li>Total årskostnad och varje grupps andel.</li><li>Känslighetsanalys för minst en parameter.</li></ul>
+</div>
+<div class="panel">
+<h2>Delmål</h2>
+<div class="tablewrap"><table class="data"><caption>Delmål i Projektarbete 3</caption><thead><tr><th scope="col">Delmål</th><th scope="col">Fastställt när det är klart</th><th scope="col">Kontrollfråga</th></tr></thead><tbody><tr><th scope="row">D1 Värmebehovet</th><td>Varaktighetsdata tolkade: topp, golv och årsenergi</td><td>Vad betyder arean under kurvan?</td></tr><tr><th scope="row">D2 Kostnadsfunktioner</th><td>Årskostnad per MW som funktion av drifttid för bas, mellan och spets</td><td>Varför har de tre linjerna olika lutning och skärning?</td></tr><tr><th scope="row">D3 Brytpunkter</th><td>Brytpunkter och optimal effektfördelning</td><td>Vad händer med brytpunkten om flispriset stiger?</td></tr><tr><th scope="row">D4 Effekt</th><td>Optimal effekt jämförd med installerad</td><td>Varför finns mer installerad spetseffekt än optimeringen kräver?</td></tr><tr><th scope="row">D5 Totalkostnad</th><td>Energi, kostnad och andel per grupp</td><td>Vilken kostnadspost är störst och varför?</td></tr><tr><th scope="row">D6 Granskning</th><td>Felen i en given AI-lösning hittade och rättade</td><td>Vilket begrepp blandar lösningen ihop?</td></tr></tbody></table></div>
+<div class="notebox info"><h3>Ankarvärden att kontrollera mot</h3><ul><li>D1: årsenergin ≈ 685 GWh.</li><li>D2: annuitetsfaktor ≈ 0,1175, avfallets rörliga kostnad ≈ 108 kr/MWh och spetsgruppens effektviktade rörliga kostnad ≈ 1 007 kr/MWh.</li><li>D3: brytpunkt bas/mellan ≈ 6 120 h och mellan/spets ≈ 830 h (±2 %).</li></ul></div>
+</div>
+<div class="panel">
+<h2>Inlämning</h2>
+<ol><li><strong>Beräkningsmodell</strong> där bränslepriser och ränta är parametrar.</li><li><strong>Teknisk PM</strong> på högst 2 sidor.</li><li><strong>Granskningen (D6)</strong> som bilaga, högst en halv sida.</li><li><strong>AI-deklaration.</strong></li><li><strong>Lämna in i Canvas.</strong></li></ol>
+<h2>Bedömning</h2>
+<div class="tablewrap"><table class="data"><caption>Bedömning av Projektarbete 3</caption><thead><tr><th scope="col">Del</th><th scope="col">Godkänt när</th></tr></thead><tbody><tr><th scope="row">Beräkningsmodell</th><td>Kostnadsfunktioner, brytpunkter, effekt- och energifördelning och totalkostnad beräknade och stämmer med ankarvärdena.</td></tr><tr><th scope="row">Teknisk PM</th><td>Högst 2 sidor med kostnadsdiagram, optimal fördelning, jämförelse med installerad effekt, totalkostnad med andelar och en känslighetsanalys.</td></tr><tr><th scope="row">Granskning (D6)</th><td>Felen i AI-lösningen hittade, förklarade och rättade.</td></tr><tr><th scope="row">AI-deklaration</th><td>Finns och beskriver verktyg, användning och kontroll.</td></tr><tr><th scope="row">Tavelredovisning</th><td>Du förklarar ditt lottade delmål och förutsäger riktningen i en variationsfråga.</td></tr></tbody></table></div>
+<div class="notebox ok"><h3>Kontrollera före inlämning</h3><ul class="checklist"><li>Mina värden stämmer med ankarvärdena.</li><li>Summan av gruppernas energi är lika med årsenergin.</li><li>Jag har hållit isär brytpunkt, drifttid och utnyttjningstid.</li><li>Känslighetsanalysen visar vilket antagande som betyder mest.</li></ul></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-d/modul-11-optimera-varmetillforseln/05_sammanfattning.html">← Föregående sida</a><a href="02_granskning.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas-länkar</title>
+<link rel="stylesheet" href="css/style.css?v=20261230">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="index.html" id="brand">Kurswebbplats</a></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">Canvas-länkar</div><h1>Länkar att klistra in i Canvas</h1></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+<p>Här listas alla modulsidor på sajten utifrån <code>config.json</code> och <code>data/modules.json</code>. Kopiera länken, HTML-snuttet eller klartexten per rad, eller ladda ner hela listan som <code>canvas_lankar.txt</code>. Fyll i bas-URL i <a href="settings.html">inställningarna</a> först om sajten inte ligger på samma adress som denna sida.</p>
+<p><button type="button" class="btn" id="copyall">Kopiera alla</button>
+<button type="button" class="btn secondary" id="download">Ladda ner canvas_lankar.txt</button></p>
+<div class="notebox canvas-banner" id="villkor" hidden><strong>Ställ in i Canvas (krav och upplåsning):</strong> <span id="villkortext"></span></div>
+<table id="lanktable"><thead><tr><th>Modul</th><th>Länk</th><th>HTML-snutt för Canvas</th><th>Klartext</th><th></th></tr></thead><tbody></tbody></table>
+<h2>Övriga länkar (från config.json)</h2>
+<table id="extratable"><thead><tr><th>Post</th><th>Länk</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</div></main>
+<footer class="site-foot"><div class="pagewrap"><a href="index.html">Tillbaka till sajten</a> · <a href="settings.html">Inställningar</a></div></footer>
+<script>
+(function () {
+  "use strict";
+  var config = null, modulesData = null;
+  function baseURL() {
+    var b = config.kurs && config.kurs.bas_url ? config.kurs.bas_url.trim() : "";
+    if (!b) b = location.href.replace(/[^/]*$/, "");
+    if (b.charAt(b.length - 1) !== "/") b += "/";
+    return b;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Kopiera manuellt:", text); }
+      document.body.removeChild(ta);
+    }
+  }
+  function addRow(tbody, label, url, snippet, plain) {
+    var tr = document.createElement("tr");
+    [label, url, snippet, plain].forEach(function (txt, i) {
+      var td = document.createElement("td");
+      if (i === 1 && url) {
+        var a = document.createElement("a");
+        a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener";
+        td.appendChild(a);
+      } else if (i > 0 && txt) {
+        var code = document.createElement("code");
+        code.textContent = txt;
+        td.appendChild(code);
+      } else td.textContent = txt || "";
+      tr.appendChild(td);
+    });
+    var tdBtn = document.createElement("td");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn small"; b.textContent = "Kopiera";
+    b.addEventListener("click", function () { copyText(snippet || url || plain, function () { b.textContent = "Kopierad!"; setTimeout(function () { b.textContent = "Kopiera"; }, 1500); }); });
+    tdBtn.appendChild(b);
+    tr.appendChild(tdBtn);
+    tbody.appendChild(tr);
+  }
+  function loadJSON(url, fallbackGlobal, fallbackSrc) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = fallbackSrc;
+        s.onload = function () { window[fallbackGlobal] ? resolve(window[fallbackGlobal]) : reject(new Error("saknas")); };
+        s.onerror = function () { reject(new Error("kunde inte läsa " + url)); };
+        document.head.appendChild(s);
+      });
+    });
+  }
+  Promise.all([loadJSON("config.json", "KURS_CONFIG", "data/config.js"), loadJSON("data/modules.json", "KURS_MODULES", "data/modules.js")]).then(function (res) {
+    config = res[0]; modulesData = res[1];
+    if (config.kurs && (config.kurs.kod || config.kurs.namn)) {
+      document.getElementById("brand").textContent = [config.kurs.kod, config.kurs.namn].filter(Boolean).join(" · ");
+      document.title = "Canvas-länkar · " + [config.kurs.kod, config.kurs.namn].filter(Boolean).join(" ");
+    }
+    var base = baseURL();
+    var tbody = document.querySelector("#lanktable tbody");
+    var all = [];
+    modulesData.moduler.forEach(function (m) {
+      var url = base + m.block + "/" + m.slug + "/01_modulstart.html";
+      var plain = "Modul " + m.num + ": " + m.titel + ": " + url;
+      var snippet = '<p><a href="' + url + '">Modul ' + m.num + " · " + m.titel + " (kurswebbplatsen)</a></p>";
+      addRow(tbody, "Modul " + m.num + " · " + m.titel, url, snippet, plain);
+      all.push(plain);
+    });
+    var etbody = document.querySelector("#extratable tbody");
+    var labels = config.canvas_etiketter || {};
+    var extra = Object.keys(config.canvas || {}).map(function (k) { return [labels[k] || k, config.canvas[k]]; });
+    if (config.kurs && config.kurs.kronox) extra.splice(1, 0, ["Schema (KronoX)", config.kurs.kronox]);
+    if (config.canvas_villkor) {
+      document.getElementById("villkortext").textContent = config.canvas_villkor;
+      document.getElementById("villkor").hidden = false;
+      all.push("");
+      all.push("Villkor i Canvas: " + config.canvas_villkor);
+    }
+    extra.forEach(function (row) {
+      if (row[1]) addRow(etbody, row[0], row[1], '<p><a href="' + row[1] + '">' + row[0] + "</a></p>", row[0] + ": " + row[1]);
+    });
+    document.getElementById("copyall").addEventListener("click", function () {
+      copyText(all.join("\n"), function () { document.getElementById("copyall").textContent = "Kopierat!"; });
+    });
+    document.getElementById("download").addEventListener("click", function () {
+      var blob = new Blob([all.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "canvas_lankar.txt";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
+  }).catch(function (e) {
+    document.querySelector("main .pagewrap").insertAdjacentHTML("beforeend", "<p>Kunde inte läsa config.json eller data/modules.json: " + e.message + "</p>");
+  });
+})();
+</script>
+</body>
+</html>
+
+

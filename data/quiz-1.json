@@ -1,0 +1,58 @@
+{
+  "modul": 1,
+  "titel": "Fjärrvärmens system",
+  "fragor": [
+    {
+      "nr": 1,
+      "fraga": "Ett nät levererar 20 MW med framledning 95 °C och retur 45 °C. Vilket flöde krävs ungefär?",
+      "alternativ": {
+        "A": "48 kg/s",
+        "B": "960 kg/s",
+        "C": "96 kg/s",
+        "D": "9,6 kg/s"
+      },
+      "ratt": "C",
+      "feedbackRatt": "Rätt. 20 000 kW / (4,18 · 50) ≈ 96 kg/s.",
+      "feedbackFel": "Använd P = ṁ · cp · ΔT med P i kW och ΔT = 50 K. Se sidan Från produktion till kund."
+    },
+    {
+      "nr": 2,
+      "fraga": "Vilket påstående om fjärrvärme är korrekt?",
+      "alternativ": {
+        "A": "Fjärrvärme är en förnybar energikälla.",
+        "B": "Fjärrvärme fungerar bara med kraftvärme.",
+        "C": "Fjärrvärme kräver alltid förbränning.",
+        "D": "Fjärrvärme är ett distributionssystem vars hållbarhet beror på värmekällorna."
+      },
+      "ratt": "D",
+      "feedbackRatt": "Rätt. Systemet distribuerar värme, källorna avgör klimatpåverkan.",
+      "feedbackFel": "Fjärrvärme kan försörjas av spillvärme, värmepumpar, sol och förbränning. Systemet i sig är ingen energikälla."
+    },
+    {
+      "nr": 3,
+      "fraga": "Ett nät har årsenergin 400 GWh och maxeffekten 160 MW. Vilken är utnyttjningstiden?",
+      "alternativ": {
+        "A": "2 500 h",
+        "B": "4 000 h",
+        "C": "1 600 h",
+        "D": "8 760 h"
+      },
+      "ratt": "A",
+      "feedbackRatt": "Rätt. 400 000 MWh / 160 MW = 2 500 h.",
+      "feedbackFel": "Utnyttjningstid = årsenergi / maxeffekt. Håll isär MWh och MW."
+    },
+    {
+      "nr": 4,
+      "fraga": "Returtemperaturen i ett nät stiger från 45 till 55 °C medan framledningen ligger kvar på 85 °C. Vad händer med flödet om effekten är densamma?",
+      "alternativ": {
+        "A": "Det minskar med 25 %",
+        "B": "Det ökar med cirka 33 %",
+        "C": "Det är oförändrat",
+        "D": "Det ökar med 10 %"
+      },
+      "ratt": "B",
+      "feedbackRatt": "Rätt. ΔT går från 40 till 30 K, flödet ökar med 40/30 ≈ 1,33.",
+      "feedbackFel": "Flödet är omvänt proportionellt mot ΔT. Räkna kvoten 40/30."
+    }
+  ]
+}

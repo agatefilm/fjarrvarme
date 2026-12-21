@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 12 · D6: Granska en AI-lösning | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="visited" href="01_modulstart.html">1</a><a class="cur" href="02_granskning.html" aria-current="page">2</a><a href="03_tavelredovisning.html">3</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 12 · Sida 2 av 3 · Projektarbete 3</div>
+      <h1>D6: Granska en AI-lösning</h1>
+      <p class="lead">En AI har räknat kostnadsfunktioner och brytpunkter. Hitta, förklara och rätta felen.</p>
+      <div class="badges"><span class="badge">cirka 25 minuter</span><span class="badge">Delmål D6</span><span class="badge">Bilaga till inlämningen</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>AI-lösningen</h2>
+<div class="notebox"><h3>AI-genererad lösning (oredigerad)</h3><ol><li>”Annuitetsfaktor: 1/20 = 0,05, eftersom investeringen fördelas på 20 år.”</li><li>”Avfallets rörliga kostnad: 300 kr/ton och 10 MJ/kg ger 300/10 = 30 kr/MWh.”</li><li>”Spetsgruppens rörliga kostnad: (400 + 1 000 + 1 000 + 1 200)/4 = 900 kr/MWh.”</li><li>”Brytpunkt bas/mellan: (20 · 0,05 − 10 · 0,05)/(300 − 30) · 10<sup>6</sup> ≈ 1 850 h.”</li><li>”Baslasten ska därför köras 1 850 timmar per år.”</li></ol></div>
+</div>
+<div class="panel">
+<h2>Din uppgift</h2>
+<ol><li>Markera varje rad som rätt eller fel.</li><li>Förklara varje fel och hur du upptäckte det.</li><li>Rätta och ange korrekta värden.</li><li>Skriv granskningen på högst en halv sida och lägg den som bilaga.</li></ol>
+<div class="notebox facit"><h3>Jämför med facit</h3><details><summary>Öppna facit efter att du har försökt själv</summary><ul><li><strong>Rad 1: fel.</strong> Räntan saknas. a = 0,1 · 1,1<sup>20</sup>/(1,1<sup>20</sup> − 1) ≈ 0,1175.</li><li><strong>Rad 2: enhetsfel.</strong> 10 MJ/kg = 2,78 MWh/ton, så 300/2,78 ≈ 108 kr/MWh.</li><li><strong>Rad 3: fel medelvärde.</strong> Uppgiften kräver effektviktat medelvärde: (15 · 400 + 30 · 1 000 + 20 · 1 000 + 49 · 1 200)/114 ≈ 1 007 kr/MWh. Oljan har stor effekt och ska väga tyngre.</li><li><strong>Rad 4: följdfel.</strong> Med rätt värden: (20 − 10) · 0,1175/(300 − 108) · 10<sup>6</sup> ≈ 6 120 h.</li><li><strong>Rad 5: begreppsfel.</strong> Brytpunkten är inte drifttiden. Baslasten körs alla timmar där dess effekt behövs, i Fjärrby året runt. Brytpunkten anger upp till vilken effekt baslasten ska byggas.</li></ul></details></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">← Föregående sida</a><a href="03_tavelredovisning.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>
