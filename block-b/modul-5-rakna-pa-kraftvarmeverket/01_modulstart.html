@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 5 · Sida 1 av 5</div>
       <h1>Tillståndspunkter och turbinen</h1>
       <p class="lead">Allt i Projektarbete 1 bygger på att du kan bestämma entalpin i varje punkt. Efter sidan ska du kunna räkna ut tillståndet efter en turbin med given isentrop verkningsgrad.</p>
-      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 20 minuter</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -35,6 +35,13 @@
 <div class="tablewrap"><table class="data"><caption>Räkneexempel: turbin 80 bar, 480 °C till 5 bar</caption><thead><tr><th scope="col">Steg</th><th scope="col">Värde</th><th scope="col">Kommentar</th></tr></thead><tbody><tr><th scope="row">h<sub>1</sub>, s<sub>1</sub></th><td>3 350 kJ/kg, 6,661 kJ/(kg·K)</td><td>Ångtabell, överhettad ånga</td></tr><tr><th scope="row">s<sub>g</sub> vid 5 bar</th><td>6,821 kJ/(kg·K)</td><td>s<sub>1</sub> &lt; s<sub>g</sub>, alltså fuktig ånga i isentropt slutläge</td></tr><tr><th scope="row">h<sub>2s</sub></th><td>2 680 kJ/kg</td><td>Interpolera med ånghalt x = (s − s<sub>f</sub>)/s<sub>fg</sub></td></tr><tr><th scope="row">h<sub>2</sub></th><td>3 350 − 0,88 · (3 350 − 2 680) ≈ 2 761 kJ/kg</td><td>Svagt överhettad, cirka 157 °C</td></tr><tr><th scope="row">Specifikt arbete</th><td>≈ 589 kJ/kg</td><td>h<sub>1</sub> − h<sub>2</sub></td></tr></tbody></table></div>
 <div class="notebox warn"><h3>Vanligt fel</h3><div>Att anta att ångan är mättad efter turbinen. Ett mättat tillstånd är ett antagande som måste kontrolleras med entropin. I exemplet ovan hade antagandet gett fel h<sub>2</sub> med flera tiotal kJ/kg.</div></div>
 <div class="notebox ok"><h3>Snabb kontroll</h3><div>Är h<sub>2</sub> alltid större än h<sub>2s</sub> när η<sub>s</sub> &lt; 1? Varför?</div></div>
+</div>
+<div class="panel">
+<h2>Exempel: samma turbin ända ner till kondensortrycket</h2>
+<p>Ångan från räkneexemplet (80 bar, 480 °C) expanderar i stället ända till 0,05 bar, med samma η<sub>s</sub> = 0,88.</p>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: expansion till 0,05 bar</caption><thead><tr><th scope="col">Steg</th><th scope="col">Värde</th><th scope="col">Kommentar</th></tr></thead><tbody><tr><th scope="row">s<sub>1</sub></th><td>6,661 kJ/(kg·K)</td><td>Samma som förut</td></tr><tr><th scope="row">h<sub>2s</sub></th><td>≈ 2 030 kJ/kg</td><td>Fuktig ånga, ånghalt x ≈ 0,78</td></tr><tr><th scope="row">h<sub>2</sub></th><td>3 350 − 0,88 · (3 350 − 2 030) ≈ 2 189 kJ/kg</td><td>Ånghalt x ≈ 0,85</td></tr><tr><th scope="row">Specifikt arbete</th><td>≈ 1 161 kJ/kg</td><td>Ungefär dubbelt så mycket som till 5 bar</td></tr></tbody></table></div>
+<p>Jämförelsen visar kraftvärmens pris: ångan som stannar vid 5 bar ger 589 kJ/kg i arbete, ångan som går ända ner till 0,05 bar ger 1 161 kJ/kg. Skillnaden är den el som fjärrvärmen kostar.</p>
+<div class="notebox info"><h3>Känslighet</h3><div>Om η<sub>s</sub> sjunker från 0,88 till 0,86 i exemplet till 5 bar minskar arbetet från 589 till 576 kJ/kg. För 20 kg/s och η<sub>g</sub> = 0,97 är det cirka 0,26 MW mindre el, ungefär 2 %.</div></div>
 </div>
 <div class="panel">
 <h2>Läs mer</h2>

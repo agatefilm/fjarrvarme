@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 6 · Sida 2 av 3 · Projektarbete 1</div>
       <h1>D6: Granska en AI-lösning</h1>
       <p class="lead">En AI har löst första delen av uppgiften. Lösningen ser professionell ut men innehåller fel. Din uppgift är att hitta, förklara och rätta dem.</p>
-      <div class="badges"><span class="badge">cirka 30 minuter</span><span class="badge">Delmål D6</span><span class="badge">Bilaga till inlämningen</span></div>
+      <div class="badges"><span class="badge">cirka 40 minuter</span><span class="badge">Delmål D6</span><span class="badge">Del av inlämningen</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -30,10 +30,18 @@
 <div class="notebox"><h3>AI-genererad lösning (oredigerad)</h3><ol><li>”Ur ångtabellen: h<sub>1</sub> = 3 437 kJ/kg vid 100 bar och 525 °C.”</li><li>”Efter T1 vid 10 bar är ångan mättad, så h<sub>2s</sub> = h<sub>g</sub>(10 bar) = 2 778 kJ/kg.”</li><li>”Med η<sub>s</sub> = 0,9 blir h<sub>2</sub> = h<sub>1</sub> − (h<sub>1</sub> − h<sub>2s</sub>)/η<sub>s</sub> = 3 437 − 659/0,9 = 2 705 kJ/kg.”</li><li>”Effekten i första turbinsektionen blir 30 · (3 437 − 2 705) = 21 960 MW.”</li><li>”Vid 2 bar ger isentrop expansion från punkt 1 och η<sub>s</sub> = 0,9 att h<sub>3</sub> = 2 622 kJ/kg.”</li><li>”Värmen till fjärrvärmenätet blir Q = ṁ<sub>3</sub> · (h<sub>3</sub> − h<sub>60 °C</sub>) = 25 · (2 622 − 251) = 59,3 MW, eftersom fjärrvärmereturen är 60 °C.”</li></ol></div>
 </div>
 <div class="panel">
-<h2>Din uppgift</h2>
-<ol><li>Gå igenom lösningen rad för rad. Markera varje rad som rätt eller fel.</li><li>För varje fel: förklara vad som är fel och hur du upptäckte det. Gärna med en rimlighetskontroll i stället för en full omräkning.</li><li>Rätta felen och ange korrekta värden.</li><li>Skriv granskningen på högst en halv sida och lägg den som bilaga till din PM.</li></ol>
+<h2>Del A: granska den givna lösningen</h2>
+<p>Ha din egen modell öppen. Granskningen bygger på att du redan har gjort D2 och D3, så att du har egna värden att jämföra med.</p>
+<ol><li>Gå igenom lösningen rad för rad. Markera varje rad som rätt eller fel.</li><li>För varje fel: förklara vad som är fel och hur du upptäckte det. Använd en rimlighetskontroll från delmålstabellen i stället för en full omräkning.</li><li>Rätta felen och ange var i din modell det rätta värdet finns.</li><li>Fyll i del A i granskningsprotokollet.</li></ol>
 <div class="notebox info"><h3>Granskningsfrågor som hjälper</h3><ul><li>Stämmer fasen? Jämför entropin med mättad ånga.</li><li>Kan entalpin efter en verklig turbin vara lägre än efter en ideal?</li><li>Är storleksordningen rimlig för ett verk med 30 kg/s ånga?</li><li>Vilket tillstånd har vattnet som lämnar kondensorn?</li></ul></div>
 <div class="notebox facit"><h3>Jämför med facit</h3><details><summary>Öppna facit efter att du har försökt själv</summary><ul><li><strong>Rad 1:</strong> i stort sett rätt (≈ 3 439 kJ/kg med IAPWS-tabell, skillnaden är avläsning).</li><li><strong>Rad 2: fel.</strong> Att ångan är mättad är ett antagande som inte stämmer. s<sub>1</sub> ≈ 6,68 kJ/(kg·K) är större än s<sub>g</sub>(10 bar) ≈ 6,59, så det isentropa slutläget är överhettat med h<sub>2s</sub> ≈ 2 821 kJ/kg.</li><li><strong>Rad 3: fel formel.</strong> Verkningsgraden ska multipliceras: h<sub>2</sub> = h<sub>1</sub> − η<sub>s</sub>(h<sub>1</sub> − h<sub>2s</sub>) ≈ 2 883 kJ/kg. Signal: AI:ns h<sub>2</sub> är lägre än h<sub>2s</sub>, vilket betyder att den verkliga turbinen skulle vara bättre än den ideala.</li><li><strong>Rad 4: enhetsfel och följdfel.</strong> kg/s · kJ/kg ger kW. Rätt värde: 30 · (3 439 − 2 883) ≈ 16 700 kW = 16,7 MW. 21 960 MW är orimligt för ett verk av denna storlek.</li><li><strong>Rad 5:</strong> rätt.</li><li><strong>Rad 6: fel tillstånd.</strong> Ångan kondenserar vid 2 bar och lämnar som mättad vätska, h<sub>11</sub> ≈ 505 kJ/kg. Fjärrvärmereturen på 60 °C är nätets vatten på andra sidan värmeväxlaren. Rätt: Q = 25 · (2 622 − 505) ≈ 52,9 MW.</li></ul></details></div>
+</div>
+<div class="panel">
+<h2>Del B: granska ditt eget AI-svar</h2>
+<p>Be Copilot lösa ett avgränsat steg, till exempel h<sub>2</sub> efter T1 eller flödet i punkt 2. Använd ditt HB-konto. Ett exempel på en fråga:</p>
+<div class="notebox"><h3>Exempel på fråga till Copilot</h3><p>”Beräkna flödet i punkt 2 i ett blandkondensverk. Färskångan är 30 kg/s, avtappningen sker vid 10 bar och matarvattentanken ger mättad vätska vid 10 bar. Visa varje steg och ange var du hämtar entalpierna.”</p></div>
+<ol><li>Läs svaret och markera varje påstående och värde.</li><li>Jämför med din modell och med rimlighetskontrollerna i delmålstabellen.</li><li>Kontrollera särskilt: Avtappningsflödet är en liten del av färskångan, och tankens energibalans går ihop med dina egna entalpier.</li><li>Fyll i del B i protokollet. Även ett helt korrekt AI-svar ska granskas: skriv då hur du kontrollerade det.</li></ol>
+<div class="notebox warn"><h3>Kom ihåg</h3><div>Skriv inte in personuppgifter. Uppgiftens data är fiktiva och får användas.</div></div>
 </div>
   </div>
 </main>

@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 8 · Sida 1 av 6</div>
       <h1>Värmeväxlaren</h1>
       <p class="lead">En värmeväxlare beskrivs med två samband som måste gälla samtidigt. Efter sidan ska du kunna räkna ut KA-värdet och förklara varför det ändras med flödet.</p>
-      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 20 minuter</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -41,6 +41,11 @@
 <div class="formel">KA / KA<sub>ref</sub> = (ṁ<sub>p</sub> / ṁ<sub>p,ref</sub>)<sup>0,4</sup></div>
 <p>Om primärflödet i exemplet sjunker till 0,6 kg/s blir KA = 11,0 · (0,6/1,20)<sup>0,4</sup> ≈ 8,3 kW/K. Både flödet och utgående temperatur är då okända, och de beror av varandra. Det ger ett <strong>icke-linjärt ekvationssystem</strong> som du löser med Solver eller kod.</p>
 <div class="notebox warn"><h3>Vanligt fel</h3><div>Att använda aritmetisk medeltemperaturdifferens. Vid stora skillnader mellan ΔT<sub>1</sub> och ΔT<sub>2</sub> blir felet stort, vilket är vanligt i fjärrvärmecentraler.</div></div>
+</div>
+<div class="panel">
+<h2>Exempel: hur stort blir felet med aritmetiskt medelvärde?</h2>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: aritmetisk och logaritmisk medeltemperaturdifferens</caption><thead><tr><th scope="col">ΔT<sub>1</sub> och ΔT<sub>2</sub></th><th scope="col">Aritmetisk</th><th scope="col">Logaritmisk</th><th scope="col">Fel i KA</th></tr></thead><tbody><tr><th scope="row">30 K och 10 K</th><td>20,0 K</td><td>18,2 K</td><td>KA underskattas cirka 9 %</td></tr><tr><th scope="row">40 K och 3 K</th><td>21,5 K</td><td>14,3 K</td><td>KA underskattas cirka 34 %</td></tr></tbody></table></div>
+<p>Det andra fallet är radiatorväxlaren i Projektarbete 2 en kall dag. Där blir felet så stort att hela dellastberäkningen blir fel. Tumregel: när ΔT<sub>1</sub>/ΔT<sub>2</sub> är större än cirka 1,5 ska du alltid räkna logaritmiskt.</p>
 </div>
 <div class="panel">
 <h2>Läs mer</h2>
