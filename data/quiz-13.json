@@ -17,7 +17,7 @@
     },
     {
       "nr": 2,
-      "fraga": "En lösning anger α = 1,8 för ett biobränsleeldat ångkraftvärmeverk. Vad är troligast?",
+      "fraga": "En lösning anger α = 1,8 för ett biobränsleeldat mottrycksverk. Vad är troligast?",
       "alternativ": {
         "A": "Verket har ovanligt hög elverkningsgrad",
         "B": "Värdet är normalt",
@@ -25,7 +25,7 @@
         "D": "El och värme har bytt plats i kvoten"
       },
       "ratt": "D",
-      "feedbackRatt": "Rätt. Ångkraftvärmeverk har α klart under 1.",
+      "feedbackRatt": "Rätt. Ett mottrycksverk har α klart under 1.",
       "feedbackFel": "Jämför med tumregeln i Modul 4: α ofta 0,3 till 0,5."
     },
     {
