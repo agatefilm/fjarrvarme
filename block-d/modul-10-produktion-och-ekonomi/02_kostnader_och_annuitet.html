@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 10 · Kostnader och annuitet | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="visited" href="01_modulstart.html">1</a><a class="cur" href="02_kostnader_och_annuitet.html" aria-current="page">2</a><a href="03_varaktighetsdiagrammet.html">3</a><a href="04_sammanfattning.html">4</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 10 · Sida 2 av 4</div>
+      <h1>Kostnader och annuitet</h1>
+      <p class="lead">För att jämföra anläggningar måste investeringen göras om till en årlig kostnad. Efter sidan ska du kunna räkna en annuitetsfaktor och ställa upp en kostnadsfunktion.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 12 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Två sorters kostnader</h2>
+<div class="grid"><div class="card"><strong class="titel">Fasta kostnader</strong><p>Kapitalkostnad för investeringen, fast underhåll och personal. Betalas oavsett drift, uttrycks i kr per installerad MW och år.</p></div><div class="card c-mint"><strong class="titel">Rörliga kostnader</strong><p>Bränsle, rörlig drift och skatter. Uttrycks i kr per producerad MWh.</p></div></div>
+</div>
+<div class="panel">
+<h2>Annuitetsmetoden</h2>
+<div class="formel">a = r · (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)<small>r = kalkylränta, n = ekonomisk livslängd i år</small></div>
+<p>Annuitetsfaktorn fördelar investeringen på lika stora årliga belopp som täcker både avskrivning och ränta. Med r = 6 % och n = 25 år blir a ≈ 0,0782. En investering på 15 Mkr per MW kostar då 15 · 0,0782 ≈ 1,17 Mkr per MW och år.</p>
+<div class="notebox warn"><h3>Vanligt fel</h3><div>Att räkna 15 Mkr / 25 år = 0,6 Mkr per år. Det glömmer räntan, som är en verklig kostnad för kapital som binds i anläggningen.</div></div>
+</div>
+<div class="panel">
+<h2>Kostnadsfunktionen</h2>
+<p>Den årliga kostnaden för 1 MW installerad effekt som körs t timmar per år blir</p>
+<div class="formel">K(t) = a · I + c · t<small>I = investering per MW, c = rörlig kostnad per MWh, t = drifttid i timmar</small></div>
+<p>K(t) är en rät linje. Skärningen med y-axeln är den fasta kostnaden, lutningen är den rörliga kostnaden. Baslast har hög skärning och liten lutning, spetslast tvärtom.</p>
+<div class="notebox info"><h3>Bränslekostnad per MWh</h3><div>Om bränslet prissätts per ton: dela priset med värmevärdet. 300 kr/ton och 10 MJ/kg ger 300 / 2,78 ≈ 108 kr/MWh, eftersom 10 MJ/kg = 2,78 MWh/ton.</div></div>
+</div>
+<div class="panel">
+<h2>Läs mer</h2>
+<p>Kursboken avsnitt 11.1 (kassaflödesbaserad lönsamhetsanalys) och 11.3 (optimering av värmetillförsel).</p>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">← Föregående sida</a><a href="03_varaktighetsdiagrammet.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

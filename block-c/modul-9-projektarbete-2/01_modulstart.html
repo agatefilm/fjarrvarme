@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 9 · Projektarbete 2: En kundcentral i Fjärrby | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_granskning.html">2</a><a href="03_tavelredovisning.html">3</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 9 · Sida 1 av 3 · Projektarbete 2</div>
+      <h1>Projektarbete 2: En kundcentral i Fjärrby</h1>
+      <p class="lead">Du beräknar temperaturer och flöden i en tvåstegskopplad fjärrvärmecentral vid varierande last och analyserar returtemperaturens betydelse. Projektet examinerar lärandemål 2.1 och 2.4.</p>
+      <div class="badges"><span class="badge">Bedömning: U/G</span><span class="badge">Lämnas in i Canvas</span><span class="badge">Kursmål 2.1, 2.4</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="wrap"><p class="btnrow"><a class="btn full" href="#" data-canvas="inlamning_2">Lämna in Projektarbete 2 i Canvas →</a></p></div>
+<div class="panel">
+<h2>Innan du börjar</h2>
+<ul><li><strong>Koppling till kursplanen.</strong> Lärandemål 2.1 (dimensionera en fjärrvärmecentral effektmässigt) och 2.4 (bedöma rimlighet). 1,5 hp, U/G.</li><li><strong>Arbetsform.</strong> Enskilt eller i par. Redovisningen är individuell.</li><li><strong>Verktyg.</strong> Excel med Solver, Python eller MATLAB.</li><li><strong>AI.</strong> Tillåtet, med AI-deklaration.</li></ul>
+<div class="notebox warn"><h3>Viktigt</h3><div>Allt i inlämningen ska du kunna förklara vid tavlan utan hjälpmedel.</div></div>
+</div>
+<div class="panel">
+<h2>Centralen</h2>
+<figure class="fig"><img src="../../img/P2_flodesschema.png" alt="Flödesschema för tvåstegskopplad fjärrvärmecentral" loading="lazy" style="max-width:560px"><figcaption>Figur: Tvåstegskopplad central. Primärvattnet delas mellan radiatorväxlaren VVXR och VVX2. Efter VVXR och VVX2 går allt primärvatten genom VVX1.</figcaption></figure>
+<div class="tablewrap"><table class="data"><caption>Givna data</caption><thead><tr><th scope="col">Storhet</th><th scope="col">Värde</th></tr></thead><tbody><tr><th scope="row">Radiatorväxlare VVXR</th><td>320 kW vid α = 1</td></tr><tr><th scope="row">Radiatorsystem</th><td>Dimensionerat 60/40 °C, konstant flöde, n = 1,25</td></tr><tr><th scope="row">Tappvarmvatten</th><td>150 kW, konstant och oberoende av utetemperaturen, 10 till 55 °C</td></tr><tr><th scope="row">Varmvattenberedning (VVX1 + VVX2)</th><td>Dimensionerad för primär 65 till 22 °C och sekundär 10 till 55 °C</td></tr><tr><th scope="row">Primär retur efter VVXR</th><td>43 °C i dimensionerande tillstånd</td></tr><tr><th scope="row">Primär framledning</th><td>Enligt Fjärrbys framledningskurva (Modul 8)</td></tr><tr><th scope="row">Relativ belastning</th><td>α = (20 − T<sub>ute</sub>)/37</td></tr><tr><th scope="row">KA vid dellast</th><td>KA/KA<sub>ref</sub> = (ṁ<sub>p</sub>/ṁ<sub>p,ref</sub>)<sup>0,4</sup> för varje växlare</td></tr><tr><th scope="row">Värmekapacitet</th><td>c<sub>p</sub> = 4,18 kJ/(kg·K)</td></tr></tbody></table></div>
+<p>Formlerna för radiatorkretsen och framledningen finns på sidan <a href="../modul-8-varmevaxlare-vid-dellast/02_radiatorsystemet.html">Radiatorsystemet och framledningskurvan</a>.</p>
+</div>
+<div class="panel">
+<h2>Driftfall och resultat</h2>
+<p>Beräkna centralen vid <strong>0, 25, 50, 75 och 100 %</strong> relativ radiatorlast med fullt tappvarmvattenuttag. Börja i dimensionerande fall (100 %). Antaganden som inte ges ovan ska motiveras.</p>
+<ul><li>Flöden och temperaturer i alla tre växlarna vid varje driftfall.</li><li>Totalt primärflöde som funktion av lasten.</li><li>Primär returtemperatur som funktion av lasten.</li><li>Diskussion: vad betyder returtemperaturen för fjärrvärmesystemets prestanda?</li></ul>
+</div>
+<div class="panel">
+<h2>Delmål</h2>
+<div class="tablewrap"><table class="data"><caption>Delmål i Projektarbete 2</caption><thead><tr><th scope="col">Delmål</th><th scope="col">Fastställt när det är klart</th><th scope="col">Kontrollfråga</th></tr></thead><tbody><tr><th scope="row">D1 Dimensionering</th><td>Effekter, flöden och temperaturer vid 100 % last, samt KA<sub>ref</sub> för varje växlare</td><td>Varför börjar man i dimensionerande fall?</td></tr><tr><th scope="row">D2 Samband</th><td>KA:s flödesberoende, radiatorformlerna och framledningskurvan uppställda</td><td>Vad händer med KA när primärflödet halveras?</td></tr><tr><th scope="row">D3 Ett dellastfall</th><td>Ekvationssystemet löst för 50 % last</td><td>Vilka storheter är obekanta och hur många ekvationer finns?</td></tr><tr><th scope="row">D4 Alla laster</th><td>Alla fem driftfall lösta</td><td>Hur vet du att Solver hittat en fysikaliskt rimlig lösning?</td></tr><tr><th scope="row">D5 Returtemperatur</th><td>Primär retur över lasten och dess betydelse för nätet</td><td>Vad tjänar energibolaget på lägre returtemperatur?</td></tr><tr><th scope="row">D6 Granskning</th><td>Felen i en given AI-lösning hittade och rättade</td><td>Vilket samband bryter lösningen mot?</td></tr></tbody></table></div>
+<div class="notebox info"><h3>Ankarvärden att kontrollera mot</h3><ul><li>D1: radiatorkretsens flöde ≈ 3,83 kg/s, primärflödet genom VVXR ≈ 1,34 kg/s och KA<sub>ref</sub> för VVXR ≈ 22,4 kW/K.</li><li>D1: tappvarmvattenflödet ≈ 0,80 kg/s och primärflödet genom varmvattenberedningen ≈ 0,83 kg/s.</li><li>D2: vid α = 0,5 är T<sub>s,rad</sub> ≈ 43,0 °C och T<sub>s,p</sub> = 65 °C.</li></ul></div>
+</div>
+<div class="panel">
+<h2>Inlämning</h2>
+<ol><li><strong>Beräkningsmodell</strong> där lasten är en parameter.</li><li><strong>Teknisk PM</strong> på högst 2 sidor med resultat och diskussion.</li><li><strong>Granskningen (D6)</strong> som bilaga, högst en halv sida.</li><li><strong>AI-deklaration.</strong></li><li><strong>Lämna in i Canvas.</strong></li></ol>
+<h2>Bedömning</h2>
+<div class="tablewrap"><table class="data"><caption>Bedömning av Projektarbete 2</caption><thead><tr><th scope="col">Del</th><th scope="col">Godkänt när</th></tr></thead><tbody><tr><th scope="row">Beräkningsmodell</th><td>Modellen löser centralen för 0, 25, 50, 75 och 100 % radiatorlast, och stämmer med ankarvärdena.</td></tr><tr><th scope="row">Teknisk PM</th><td>Högst 2 sidor med temperaturer och flöden, primärflöde och primär retur som funktion av lasten, och en diskussion om returtemperaturens betydelse.</td></tr><tr><th scope="row">Granskning (D6)</th><td>Felen i AI-lösningen är hittade, förklarade och rättade.</td></tr><tr><th scope="row">AI-deklaration</th><td>Finns och beskriver verktyg, användning och kontroll.</td></tr><tr><th scope="row">Tavelredovisning</th><td>Du förklarar ditt lottade delmål och förutsäger riktningen i en variationsfråga.</td></tr></tbody></table></div>
+<div class="notebox ok"><h3>Kontrollera före inlämning</h3><ul class="checklist"><li>Mina dimensioneringsvärden stämmer med ankarvärdena.</li><li>Energibalansen går ihop i varje växlare och för hela centralen.</li><li>Alla temperaturer är fysikaliskt möjliga (ΔT<sub>1</sub>, ΔT<sub>2</sub> &gt; 0).</li><li>Jag kan förklara varför primärreturen ändras med lasten.</li></ul></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-c/modul-8-varmevaxlare-vid-dellast/06_sammanfattning.html">← Föregående sida</a><a href="02_granskning.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

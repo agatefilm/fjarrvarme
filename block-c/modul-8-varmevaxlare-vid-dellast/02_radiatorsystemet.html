@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 8 · Radiatorsystemet och framledningskurvan | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="visited" href="01_modulstart.html">1</a><a class="cur" href="02_radiatorsystemet.html" aria-current="page">2</a><a href="03_losa_med_solver.html">3</a><a href="04_ovning_vvx.html">4</a><a href="05_ai_handledare.html">5</a><a href="06_sammanfattning.html">6</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 8 · Sida 2 av 6</div>
+      <h1>Radiatorsystemet och framledningskurvan</h1>
+      <p class="lead">Radiatorkretsens temperaturer och nätets framledning beror båda på utetemperaturen. Efter sidan ska du kunna räkna ut temperaturerna för en given relativ belastning.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Relativ belastning</h2>
+<p>Värmebehovet antas vara proportionellt mot skillnaden mellan inne- och utetemperatur. Med innetemperatur 20 °C och dimensionerande utetemperatur (DUT) −17 °C i Fjärrby blir</p>
+<div class="formel">α = (20 − T<sub>ute</sub>) / 37 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; T<sub>ute</sub> = 20 − 37 · α</div>
+</div>
+<div class="panel">
+<h2>Radiatorkretsen</h2>
+<p>En radiators värmeavgivning växer med radiatorexponenten n ≈ 1,25. För systemet dimensionerat 60/40 °C används i kursen</p>
+<div class="formel">T<sub>s,rad</sub> = 20 + 40 · α<sup>1/n</sup> &nbsp;&nbsp;&nbsp; T<sub>r,rad</sub> = T<sub>s,rad</sub> − 20 · α</div>
+<p>Flödet i radiatorkretsen hålls konstant, och effekten styrs med temperaturen. Vid α = 1 ger formlerna 60/40 °C.</p>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: radiatortemperaturer</caption><thead><tr><th scope="col">α</th><th scope="col" class="num">T<sub>s,rad</sub></th><th scope="col" class="num">T<sub>r,rad</sub></th></tr></thead><tbody><tr><th scope="row">1,00</th><td class="num">60,0 °C</td><td class="num">40,0 °C</td></tr><tr><th scope="row">0,60</th><td class="num">46,6 °C</td><td class="num">34,6 °C</td></tr><tr><th scope="row">0,50</th><td class="num">43,0 °C</td><td class="num">33,0 °C</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Nätets framledning</h2>
+<figure class="fig"><img src="../../img/P2_framledning.png" alt="Diagram över primär framledningstemperatur som funktion av utetemperatur" loading="lazy"><figcaption>Figur: Primär framledningstemperatur i Fjärrby.</figcaption></figure>
+<div class="formel">T<sub>s,p</sub> = 100 °C om T<sub>ute</sub> ≤ −17 °C; &nbsp; 65 + 35 · (−T<sub>ute</sub>)/17 om −17 &lt; T<sub>ute</sub> &lt; 0; &nbsp; 65 °C om T<sub>ute</sub> ≥ 0</div>
+<p>Exempel: α = 0,6 ger T<sub>ute</sub> = −2,2 °C och T<sub>s,p</sub> ≈ 69,5 °C. Den nedre gränsen på 65 °C finns för att tappvarmvattnet alltid ska kunna nå 55 °C.</p>
+<div class="notebox ok"><h3>Snabb kontroll</h3><div>Vilken framledning har nätet vid α = 0,25? (Svar: T<sub>ute</sub> = 10,75 °C, alltså 65 °C.)</div></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">← Föregående sida</a><a href="03_losa_med_solver.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

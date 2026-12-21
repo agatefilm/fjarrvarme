@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 11 · Brytpunkter och optimal drifttid | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_ovning_brytpunkter.html">2</a><a href="03_kanslighet.html">3</a><a href="04_ai_handledare.html">4</a><a href="05_sammanfattning.html">5</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 11 · Sida 1 av 5</div>
+      <h1>Brytpunkter och optimal drifttid</h1>
+      <p class="lead">Där två kostnadslinjer skär varandra går gränsen för vilken anläggning som är billigast. Efter sidan ska du kunna räkna brytpunkterna och fördela lasten.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 18 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Räkneexempel: en annan stad</h2>
+<p>Exempelstaden har tre anläggningstyper. Kalkylränta 6 % och livslängd 25 år ger a ≈ 0,0782.</p>
+<div class="tablewrap"><table class="data"><caption>Exempel: data per anläggningstyp</caption><thead><tr><th scope="col">Typ</th><th scope="col">Investering</th><th scope="col">Rörlig kostnad</th><th scope="col">Fast kostnad a · I</th></tr></thead><tbody><tr><th scope="row">Bas (avfall)</th><td>15 Mkr/MW</td><td>150 kr/MWh</td><td>1,173 Mkr/MW, år</td></tr><tr><th scope="row">Mellan (flis)</th><td>8 Mkr/MW</td><td>350 kr/MWh</td><td>0,626 Mkr/MW, år</td></tr><tr><th scope="row">Spets (bioolja)</th><td>3 Mkr/MW</td><td>1 100 kr/MWh</td><td>0,235 Mkr/MW, år</td></tr></tbody></table></div>
+<figure class="fig"><img src="../../img/M11_kostnadslinjer_exempel.png" alt="Tre kostnadslinjer för bas, mellan och spets som skär varandra" loading="lazy"><figcaption>Figur: Kostnadslinjerna i exemplet.</figcaption></figure>
+</div>
+<div class="panel">
+<h2>Brytpunkten</h2>
+<p>Två anläggningar kostar lika mycket när a · I<sub>1</sub> + c<sub>1</sub> · τ = a · I<sub>2</sub> + c<sub>2</sub> · τ. Det ger</p>
+<div class="formel">τ = (a · I<sub>1</sub> − a · I<sub>2</sub>) / (c<sub>2</sub> − c<sub>1</sub>)</div>
+<div class="tablewrap"><table class="data"><caption>Brytpunkter i exemplet</caption><thead><tr><th scope="col">Par</th><th scope="col">Beräkning</th><th scope="col">τ</th></tr></thead><tbody><tr><th scope="row">Bas och mellan</th><td>(1,173 − 0,626) / (350 − 150) · 10<sup>6</sup></td><td>≈ 2 740 h</td></tr><tr><th scope="row">Mellan och spets</th><td>(0,626 − 0,235) / (1 100 − 350) · 10<sup>6</sup></td><td>≈ 520 h</td></tr></tbody></table></div>
+<p>Tolkning: effekt som behövs mer än 2 740 timmar per år ska tas av baslasten. Effekt som behövs mellan 520 och 2 740 timmar tas av mellanlasten, och resten av spetsen.</p>
+</div>
+<div class="panel">
+<h2>Från brytpunkt till effekt och energi</h2>
+<ol><li>Läs av lasten i varaktighetsdiagrammet vid τ = 2 740 h. Det ger den basleffekt som behövs (cirka 46 MW i exemplet).</li><li>Läs av vid τ = 520 h. Skillnaden mot baslasten är mellanlasten (cirka 60 − 46 = 14 MW).</li><li>Spetsen tar toppen ovanför (cirka 100 − 60 = 40 MW).</li><li>Energin för varje anläggning är arean av dess band. Integrera med CSV-filen eller med trapetsregeln.</li><li>Totalkostnad = Σ (fast kostnad · installerad effekt + rörlig kostnad · energi).</li></ol>
+<div class="notebox warn"><h3>Vanligt fel</h3><div>Att använda brytpunkterna som drifttider för hela anläggningen. Baslasten körs ju alla timmar där lasten finns, inte bara τ timmar. τ anger var gränsen i effekt ska gå.</div></div>
+<div class="notebox info"><h3>Jämför med verkligheten</h3><div>Den installerade effekten följer sällan optimum exakt. Reserv för haverier, befintliga anläggningar och elintäkter från kraftvärme påverkar.</div></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-d/modul-10-produktion-och-ekonomi/04_sammanfattning.html">← Föregående sida</a><a href="02_ovning_brytpunkter.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>
