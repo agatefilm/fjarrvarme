@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 6 · Projektarbete 1: Fjärrbys kraftvärmeverk | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_granskning.html">2</a><a href="03_tavelredovisning.html">3</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 6 · Sida 1 av 3 · Projektarbete 1</div>
+      <h1>Projektarbete 1: Fjärrbys kraftvärmeverk</h1>
+      <p class="lead">Du analyserar hur el och fjärrvärme fördelas i Fjärrbys blandkondensverk när pannlast och fjärrvärmeuttag varierar. Projektet examinerar lärandemål 2.2 och 2.4.</p>
+      <div class="badges"><span class="badge">Bedömning: U/G</span><span class="badge">Lämnas in i Canvas</span><span class="badge">Kursmål 2.2, 2.4</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="wrap"><p class="btnrow"><a class="btn full" href="#" data-canvas="inlamning_1">Lämna in Projektarbete 1 i Canvas →</a></p></div>
+<div class="panel">
+<h2>Innan du börjar</h2>
+<ul><li><strong>Koppling till kursplanen.</strong> Lärandemål 2.2 (fördelning kraft/värme) och 2.4 (bedöma rimlighet). 1,5 hp, U/G.</li><li><strong>Arbetsform.</strong> Enskilt eller i par. Redovisningen är alltid individuell.</li><li><strong>Verktyg.</strong> Excel, Python eller MATLAB. Modellen ska styras av parametrar så att du kan köra den live vid redovisningen.</li><li><strong>AI.</strong> Tillåtet. Du ansvarar för varje siffra och skriver en AI-deklaration.</li></ul>
+<div class="notebox warn"><h3>Viktigt</h3><div>Allt i inlämningen ska du kunna förklara vid tavlan utan hjälpmedel. Ett godkänt resultat på pappret räcker inte om du inte kan förklara det.</div></div>
+</div>
+<div class="panel">
+<h2>Anläggningen</h2>
+<figure class="fig"><img src="../../img/P1_flodesschema.png" alt="Flödesschema för blandkondens-ångkraftvärmeverket med punkterna 1 till 17" loading="lazy"><figcaption>Figur: Fjärrbys blandkondensverk. Ladda ner schemat i full upplösning nedan.</figcaption></figure>
+<p>Pannan levererar överhettad ånga till turbin T1. Vid 10 bar tappas ånga av till matarvattentanken (punkt 2). T1 expanderar resten till kondensortrycket. Därifrån går ånga antingen till fjärrvärmekondensorn (punkt 3), till lågtrycksturbinen T2 (punkt 6) eller till förvärmaren VVX (punkt 5). Fjärrvärmeuttaget styrs med ventilen mellan 4 och 6.</p>
+<div class="tablewrap"><table class="data"><caption>Givna data</caption><thead><tr><th scope="col">Storhet</th><th scope="col">Värde</th></tr></thead><tbody><tr><th scope="row">Färskånga, punkt 1</th><td>100 bar, 525 °C, 30 kg/s vid 100 % pannlast</td></tr><tr><th scope="row">Turbin T1</th><td>η<sub>s</sub> = 0,90, avtappning vid 10 bar (punkt 2), utlopp vid 2 bar</td></tr><tr><th scope="row">Turbin T2</th><td>η<sub>s</sub> = 0,80, utlopp 0,05 bar (punkt 7)</td></tr><tr><th scope="row">Generator</th><td>η<sub>g</sub> = 0,97 (gemensam axel)</td></tr><tr><th scope="row">Kondensor 1 (fjärrvärme)</th><td>2 bar, kondensat mättad vätska (punkt 11). Nätet: retur 60 °C, fram 115 °C</td></tr><tr><th scope="row">Kondensor 2</th><td>0,05 bar, kondensat mättad vätska (punkt 8)</td></tr><tr><th scope="row">VVX</th><td>η = 1, värmer kondensatet så att h<sub>10</sub> = h<sub>13</sub> = h<sub>11</sub>. Ångan i 5 kondenserar till mättad vätska (punkt 16) och stryps till kondensor 2</td></tr><tr><th scope="row">Matarvattentank</th><td>Mättad vätska vid 10 bar ut (punkt 14). Flödet i 2 bestäms av tankens energibalans</td></tr><tr><th scope="row">Minsta flöde till T2</th><td>Flödet i 6 är minst 5 % av det största flödet i 3 vid samma pannlast</td></tr><tr><th scope="row">Pannans verkningsgrad</th><td>0,77 vid 40 %, 0,81 vid 60 %, 0,84 vid 80 % och 0,85 vid 100 % pannlast</td></tr></tbody></table></div>
+<p><a class="btn small" href="../../img/P1_flodesschema.png" download>Ladda ner flödesschemat (PNG)</a></p>
+</div>
+<div class="panel">
+<h2>Driftfall och resultat</h2>
+<p>Beräkna alla kombinationer av <strong>pannlast 40, 60, 80 och 100 %</strong> och <strong>fjärrvärmeflöde 0, 25, 50, 75 och 100 %</strong> av största möjliga flöde i punkt 3, alltså 20 driftfall. Pumparbetet får försummas om du motiverar det.</p>
+<ul><li>Diagram: elproduktion (y-axel) mot fjärrvärmeproduktion (x-axel), en kurva per pannlast.</li><li>Tabell: α och totalverkningsgrad för alla fjärrvärmenivåer vid 100 % pannlast.</li><li>Specifik elförlust ζ för varje pannlast.</li></ul>
+</div>
+<div class="panel">
+<h2>Delmål</h2>
+<p>Delmålen säger vad som ska vara fastställt, inte hur du gör. Kontrollfrågorna är de frågor du ska kunna besvara vid tavlan.</p>
+<div class="tablewrap"><table class="data"><caption>Delmål i Projektarbete 1</caption><thead><tr><th scope="col">Delmål</th><th scope="col">Fastställt när det är klart</th><th scope="col">Kontrollfråga</th></tr></thead><tbody><tr><th scope="row">D1 Systemet</th><td>Schemat ritat i egen form, kända och okända tillstånd markerade, egna antaganden listade</td><td>Vilka punkter bestäms av givna data och vilka av balanser?</td></tr><tr><th scope="row">D2 Tillståndspunkter</th><td>Entalpi i varje punkt med källa eller beräkning</td><td>Hur bestäms tillståndet efter en turbin med given isentrop verkningsgrad?</td></tr><tr><th scope="row">D3 Ett driftfall</th><td>Alla flöden och effekter vid 100 % pannlast och 0 % fjärrvärme</td><td>Var tar energin vägen som varken blir el eller fjärrvärme?</td></tr><tr><th scope="row">D4 Alla driftfall</th><td>Modell för 20 driftfall styrd av två parametrar</td><td>Vilka celler eller variabler ändras när pannlasten ändras?</td></tr><tr><th scope="row">D5 Nyckeltal</th><td>α, totalverkningsgrad och specifik elförlust</td><td>Varför sjunker elen när fjärrvärmen ökar?</td></tr><tr><th scope="row">D6 Granskning</th><td>Felen i en given AI-lösning hittade och rättade</td><td>Hur upptäckte du felet utan att räkna om allt?</td></tr></tbody></table></div>
+<div class="notebox info"><h3>Ankarvärden att kontrollera mot</h3><ul><li>D2: h<sub>1</sub> ≈ 3 439 kJ/kg, h<sub>2</sub> ≈ 2 883 kJ/kg och h<sub>3</sub> ≈ 2 622 kJ/kg (±10 kJ/kg).</li><li>D3: flödet i punkt 2 ≈ 3,25 kg/s och generatoreffekten ≈ 31,8 MW vid 100 % pannlast och 0 % fjärrvärme, utan pumparbete (±2 %).</li></ul><p>Ankarvärdena visar att du är på rätt spår. De ersätter inte din egen kontroll.</p></div>
+</div>
+<div class="panel">
+<h2>Inlämning</h2>
+<ol><li><strong>Beräkningsmodell</strong> (Excel, .py eller .m) där pannlast och fjärrvärmenivå är parametrar.</li><li><strong>Teknisk PM</strong> på högst 2 sidor: antaganden, diagram och tabeller enligt ovan och en diskussion om varför fjärrvärmen kostar el.</li><li><strong>Granskningen (D6)</strong> som bilaga, högst en halv sida.</li><li><strong>AI-deklaration</strong> på 2 till 4 rader.</li><li><strong>Lämna in i Canvas.</strong> Lämnar ni in i par, lämnar båda in samma filer.</li></ol>
+<h2>Bedömning</h2>
+<div class="tablewrap"><table class="data"><caption>Bedömning av Projektarbete 1</caption><thead><tr><th scope="col">Del</th><th scope="col">Godkänt när</th></tr></thead><tbody><tr><th scope="row">Beräkningsmodell</th><td>Modellen ger efterfrågade resultat för alla 20 driftfall, styrs av parametrar och stämmer med ankarvärdena inom angiven tolerans.</td></tr><tr><th scope="row">Teknisk PM</th><td>Högst 2 sidor med antaganden, diagram och tabeller enligt resultatkraven, och en kort diskussion.</td></tr><tr><th scope="row">Granskning (D6)</th><td>Du har hittat och rättat felen i AI-lösningen och förklarat hur du upptäckte dem.</td></tr><tr><th scope="row">AI-deklaration</th><td>Finns och beskriver verktyg, användning och kontroll.</td></tr><tr><th scope="row">Tavelredovisning</th><td>Du förklarar ditt lottade delmål (vad, varför, rimlighet) och förutsäger riktningen i en variationsfråga. Se sidan om tavelredovisning.</td></tr></tbody></table></div>
+<div class="notebox ok"><h3>Kontrollera före inlämning</h3><ul class="checklist"><li>Mina värden stämmer med ankarvärdena.</li><li>Energibalansen för hela verket går ihop i minst ett driftfall.</li><li>Diagrammet har el på y-axeln och fjärrvärme på x-axeln, med enheter.</li><li>Jag kan förklara varje delmål med egna ord.</li></ul></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-b/modul-5-rakna-pa-kraftvarmeverket/05_sammanfattning.html">← Föregående sida</a><a href="02_granskning.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

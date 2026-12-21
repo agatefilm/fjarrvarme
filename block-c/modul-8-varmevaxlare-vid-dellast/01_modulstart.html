@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 8 · Värmeväxlaren | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_radiatorsystemet.html">2</a><a href="03_losa_med_solver.html">3</a><a href="04_ovning_vvx.html">4</a><a href="05_ai_handledare.html">5</a><a href="06_sammanfattning.html">6</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 8 · Sida 1 av 6</div>
+      <h1>Värmeväxlaren</h1>
+      <p class="lead">En värmeväxlare beskrivs med två samband som måste gälla samtidigt. Efter sidan ska du kunna räkna ut KA-värdet och förklara varför det ändras med flödet.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Två samband</h2>
+<div class="formel">P = ṁ · c<sub>p</sub> · ΔT &nbsp;&nbsp; (för varje sida)</div>
+<div class="formel">P = KA · ΔT<sub>lm</sub>, &nbsp;&nbsp; ΔT<sub>lm</sub> = (ΔT<sub>1</sub> − ΔT<sub>2</sub>) / ln(ΔT<sub>1</sub> / ΔT<sub>2</sub>)<small>Motströms: ΔT<sub>1</sub> = T<sub>p,in</sub> − T<sub>s,ut</sub> och ΔT<sub>2</sub> = T<sub>p,ut</sub> − T<sub>s,in</sub></small></div>
+<p>Det första sambandet är energibalansen. Det andra beskriver hur bra växlaren är på att överföra värme. KA är produkten av värmegenomgångstal och area, i kW/K.</p>
+</div>
+<div class="panel">
+<h2>Räkneexempel: dimensionerande fall</h2>
+<p>En växlare överför 200 kW. Primärsidan går 90 till 50 °C, sekundärsidan 40 till 60 °C, motströms.</p>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: värmeväxlare 200 kW</caption><thead><tr><th scope="col">Storhet</th><th scope="col">Beräkning</th><th scope="col">Resultat</th></tr></thead><tbody><tr><th scope="row">Primärflöde</th><td>200 / (4,18 · 40)</td><td>1,20 kg/s</td></tr><tr><th scope="row">ΔT<sub>1</sub>, ΔT<sub>2</sub></th><td>90 − 60 och 50 − 40</td><td>30 K och 10 K</td></tr><tr><th scope="row">ΔT<sub>lm</sub></th><td>(30 − 10) / ln 3</td><td>18,2 K</td></tr><tr><th scope="row">KA<sub>ref</sub></th><td>200 / 18,2</td><td>11,0 kW/K</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>KA ändras med flödet</h2>
+<p>Värmeövergången blir sämre när flödet minskar, eftersom strömningen blir lugnare. I Projektarbete 2 används sambandet</p>
+<div class="formel">KA / KA<sub>ref</sub> = (ṁ<sub>p</sub> / ṁ<sub>p,ref</sub>)<sup>0,4</sup></div>
+<p>Om primärflödet i exemplet sjunker till 0,6 kg/s blir KA = 11,0 · (0,6/1,20)<sup>0,4</sup> ≈ 8,3 kW/K. Både flödet och utgående temperatur är då okända, och de beror av varandra. Det ger ett <strong>icke-linjärt ekvationssystem</strong> som du löser med Solver eller kod.</p>
+<div class="notebox warn"><h3>Vanligt fel</h3><div>Att använda aritmetisk medeltemperaturdifferens. Vid stora skillnader mellan ΔT<sub>1</sub> och ΔT<sub>2</sub> blir felet stort, vilket är vanligt i fjärrvärmecentraler.</div></div>
+</div>
+<div class="panel">
+<h2>Läs mer</h2>
+<p>Kursboken avsnitt 9.6.1 och 9.7.2 (värmeväxlare och dimensionering).</p>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-c/modul-7-centralen-och-kunden/04_sammanfattning.html">← Föregående sida</a><a href="02_radiatorsystemet.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

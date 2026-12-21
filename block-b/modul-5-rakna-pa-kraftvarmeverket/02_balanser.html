@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 5 · Balanser och nyckeltal | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="visited" href="01_modulstart.html">1</a><a class="cur" href="02_balanser.html" aria-current="page">2</a><a href="03_ovning_turbin.html">3</a><a href="04_ai_handledare.html">4</a><a href="05_sammanfattning.html">5</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 5 · Sida 2 av 5</div>
+      <h1>Balanser och nyckeltal</h1>
+      <p class="lead">Massbalans och energibalans runt varje komponent ger flödena i kraftvärmeverket. Efter sidan ska du kunna ställa upp balanserna och räkna ut α och totalverkningsgrad.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Balanser runt en komponent</h2>
+<div class="formel">Σ ṁ<sub>in</sub> = Σ ṁ<sub>ut</sub> &nbsp;&nbsp;&nbsp; Σ ṁ<sub>in</sub>h<sub>in</sub> + Q + W = Σ ṁ<sub>ut</sub>h<sub>ut</sub></div>
+<div class="grid"><div class="card"><strong class="titel">Matarvattentank</strong><p>Blandning: avtappningsånga och kondensat in, mättad vätska ut. Energibalansen ger avtappningsflödet.</p></div><div class="card c-mint"><strong class="titel">Kondensor</strong><p>Ånga in, mättad vätska ut. Värmen till fjärrvärme är ṁ · (h<sub>in</sub> − h<sub>f</sub>).</p></div><div class="card c-brons"><strong class="titel">Värmeväxlare</strong><p>Med η = 1 är avgiven värme lika med upptagen värme på andra sidan.</p></div><div class="card c-honung"><strong class="titel">Turbin</strong><p>Effekten är summan av ṁ · Δh för varje sektion, eftersom flödet ändras vid avtappningar.</p></div></div>
+</div>
+<div class="panel">
+<h2>Räkneexempel: mottrycksverk</h2>
+<p>20 kg/s ånga med 80 bar och 480 °C expanderar med η<sub>s</sub> = 0,85 till 1,5 bar och kondenseras mot fjärrvärmenätet. Kondensatet är mättad vätska vid 1,5 bar. Pumparbetet försummas, η<sub>g</sub> = 0,97 och pannans verkningsgrad är 0,90.</p>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: mottrycksverk 20 kg/s</caption><thead><tr><th scope="col">Storhet</th><th scope="col">Beräkning</th><th scope="col">Resultat</th></tr></thead><tbody><tr><th scope="row">h<sub>1</sub>; h<sub>2s</sub> vid 1,5 bar</th><td>Ångtabell, s<sub>2s</sub> = s<sub>1</sub></td><td>3 350; 2 477 kJ/kg</td></tr><tr><th scope="row">h<sub>2</sub></th><td>3 350 − 0,85 · (3 350 − 2 477)</td><td>2 608 kJ/kg</td></tr><tr><th scope="row">h<sub>f</sub> vid 1,5 bar</th><td>Ångtabell, 111 °C</td><td>467 kJ/kg</td></tr><tr><th scope="row">P<sub>el</sub></th><td>0,97 · 20 · (3 350 − 2 608)</td><td>14,4 MW</td></tr><tr><th scope="row">Q<sub>fv</sub></th><td>20 · (2 608 − 467)</td><td>42,8 MW</td></tr><tr><th scope="row">Q<sub>br</sub></th><td>20 · (3 350 − 467) / 0,90</td><td>64,1 MW</td></tr><tr><th scope="row">α och η<sub>tot</sub></th><td>14,4/42,8 och (14,4 + 42,8)/64,1</td><td>0,34 och 0,89</td></tr></tbody></table></div>
+<div class="notebox info"><h3>Tumregel</h3><div>Gör alltid en kontroll av energibalansen för hela verket: bränsleeffekt · ηpanna ska vara lika med el (före generatorförlust) plus all värme som lämnar via kondensorerna.</div></div>
+<div class="notebox warn"><h3>Vanligt fel</h3><div>Att blanda kW och MW. ṁ i kg/s gånger h i kJ/kg ger kW.</div></div>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">← Föregående sida</a><a href="03_ovning_turbin.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

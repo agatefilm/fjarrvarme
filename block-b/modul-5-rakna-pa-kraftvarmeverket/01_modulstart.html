@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 5 · Tillståndspunkter och turbinen | A234TG Fjärrvärme och fjärrkyla</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap">
+  <a class="brand" href="../../index.html"><span data-kurs="kod">A234TG</span> · <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a>
+<nav class="pagenav" aria-label="Sidor i modulen">
+  <a class="cur" href="01_modulstart.html" aria-current="page">1</a><a href="02_balanser.html">2</a><a href="03_ovning_turbin.html">3</a><a href="04_ai_handledare.html">4</a><a href="05_sammanfattning.html">5</a>
+</nav>
+</div></header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Modul 5 · Sida 1 av 5</div>
+      <h1>Tillståndspunkter och turbinen</h1>
+      <p class="lead">Allt i Projektarbete 1 bygger på att du kan bestämma entalpin i varje punkt. Efter sidan ska du kunna räkna ut tillståndet efter en turbin med given isentrop verkningsgrad.</p>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 15 minuter</span></div>
+    </div>
+  </div>
+  <div class="pagewrap bare">
+<div class="panel">
+<h2>Metoden steg för steg</h2>
+<ol><li><strong>Ingångstillstånd:</strong> slå upp entalpi h<sub>1</sub> och entropi s<sub>1</sub> ur tryck och temperatur (överhettad ånga).</li><li><strong>Isentropt sluttillstånd:</strong> vid utloppstrycket, sök tillståndet med samma entropi, s<sub>2s</sub> = s<sub>1</sub>. Kontrollera om det är fuktig eller överhettad ånga genom att jämföra med s<sub>g</sub>.</li><li><strong>Verkligt sluttillstånd:</strong> använd den isentropa verkningsgraden.</li><li><strong>Arbete:</strong> specifikt arbete h<sub>1</sub> − h<sub>2</sub>, effekt ṁ · (h<sub>1</sub> − h<sub>2</sub>), eleffekt efter generatorverkningsgraden.</li></ol>
+<div class="formel">η<sub>s</sub> = (h<sub>1</sub> − h<sub>2</sub>) / (h<sub>1</sub> − h<sub>2s</sub>) &nbsp;⇒&nbsp; h<sub>2</sub> = h<sub>1</sub> − η<sub>s</sub> · (h<sub>1</sub> − h<sub>2s</sub>)</div>
+</div>
+<div class="panel">
+<h2>Räkneexempel</h2>
+<p>Ånga med 80 bar och 480 °C expanderar till 5 bar i en turbin med η<sub>s</sub> = 0,88.</p>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel: turbin 80 bar, 480 °C till 5 bar</caption><thead><tr><th scope="col">Steg</th><th scope="col">Värde</th><th scope="col">Kommentar</th></tr></thead><tbody><tr><th scope="row">h<sub>1</sub>, s<sub>1</sub></th><td>3 350 kJ/kg, 6,661 kJ/(kg·K)</td><td>Ångtabell, överhettad ånga</td></tr><tr><th scope="row">s<sub>g</sub> vid 5 bar</th><td>6,821 kJ/(kg·K)</td><td>s<sub>1</sub> &lt; s<sub>g</sub>, alltså fuktig ånga i isentropt slutläge</td></tr><tr><th scope="row">h<sub>2s</sub></th><td>2 680 kJ/kg</td><td>Interpolera med ånghalt x = (s − s<sub>f</sub>)/s<sub>fg</sub></td></tr><tr><th scope="row">h<sub>2</sub></th><td>3 350 − 0,88 · (3 350 − 2 680) ≈ 2 761 kJ/kg</td><td>Svagt överhettad, cirka 157 °C</td></tr><tr><th scope="row">Specifikt arbete</th><td>≈ 589 kJ/kg</td><td>h<sub>1</sub> − h<sub>2</sub></td></tr></tbody></table></div>
+<div class="notebox warn"><h3>Vanligt fel</h3><div>Att anta att ångan är mättad efter turbinen. Ett mättat tillstånd är ett antagande som måste kontrolleras med entropin. I exemplet ovan hade antagandet gett fel h<sub>2</sub> med flera tiotal kJ/kg.</div></div>
+<div class="notebox ok"><h3>Snabb kontroll</h3><div>Är h<sub>2</sub> alltid större än h<sub>2s</sub> när η<sub>s</sub> &lt; 1? Varför?</div></div>
+</div>
+<div class="panel">
+<h2>Läs mer</h2>
+<p>Kursboken avsnitt 6.4.4. Ångtabell finns i formelsamlingen (Modul 14) och i din termodynamikbok.</p>
+</div>
+  </div>
+</main>
+<div class="pager"><a class="secondary" href="../../block-b/modul-4-kraftvarmens-teknik/04_sammanfattning.html">← Föregående sida</a><a href="02_balanser.html">Nästa sida →</a></div>
+<footer class="site-foot"><a href="../../index.html"><span data-kurs="kod">A234TG</span> <span data-kurs="namn">Fjärrvärme och fjärrkyla</span></a> · <a href="#" data-canvas="start">kursens Canvasrum</a> · uppdaterad <span data-kurs="uppdaterad">2026-12-21</span></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>
