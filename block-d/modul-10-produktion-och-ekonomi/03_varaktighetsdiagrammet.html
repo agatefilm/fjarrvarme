@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 10 · Sida 3 av 4</div>
       <h1>Varaktighetsdiagrammet</h1>
       <p class="lead">Varaktighetsdiagrammet sorterar årets timmar efter värmebehov. Efter sidan ska du kunna läsa ut energi och fördela lasten mellan anläggningar.</p>
-      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 12 minuter</span></div>
+      <div class="badges"><span class="badge">Textsida</span><span class="badge">cirka 17 minuter</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -35,6 +35,12 @@
 <figure class="fig"><img src="../../img/M10_varaktighet_exempel.png" alt="Varaktighetsdiagram för en exempelstad uppdelat i bas, mellan och spets" loading="lazy"><figcaption>Figur: En exempelstad där baslasten tar effekten upp till cirka 46 MW, mellanlasten upp till cirka 60 MW och spetsen resten.</figcaption></figure>
 <p>Anläggningen med lägst rörlig kostnad läggs i botten och körs flest timmar. Energin för varje anläggning är arean av dess band. Bandets bredd i effekt är den installerade effekt som behövs.</p>
 <div class="notebox ok"><h3>Snabb kontroll</h3><div>Varför syns spetslastens band nästan inte i energi, trots att det kräver stor effekt?</div></div>
+</div>
+<div class="panel">
+<h2>Exempel: läs Fjärrbys kurva</h2>
+<div class="tablewrap"><table class="data"><caption>Räkneexempel ur Fjärrbys timdata</caption><thead><tr><th scope="col">Fråga</th><th scope="col">Svar ur CSV-filen</th></tr></thead><tbody><tr><th scope="row">Hur många timmar är behovet över 100 MW?</th><td>cirka 2 790 h</td></tr><tr><th scope="row">Över 150 MW?</th><td>cirka 330 h</td></tr><tr><th scope="row">Över 200 MW?</th><td>cirka 120 h</td></tr><tr><th scope="row">Hur mycket energi ligger över 150 MW?</th><td>cirka 13 GWh, under 2 % av året</td></tr><tr><th scope="row">Hur mycket energi ligger under 40 MW?</th><td>cirka 325 GWh, nästan hälften av året</td></tr></tbody></table></div>
+<p>De översta 100 MW, alltså effekten mellan 150 och 250 MW, behövs bara cirka 330 timmar men måste ändå finnas installerade. Det är skälet till att spetsanläggningar ska vara billiga att bygga, även om bränslet är dyrt.</p>
+<div class="notebox ok"><h3>Pröva själv</h3><div>Öppna CSV-filen och kontrollera ett av värdena med en formel, till exempel ANTAL.OM i Excel.</div></div>
 </div>
 <div class="panel">
 <h2>Läs mer</h2>

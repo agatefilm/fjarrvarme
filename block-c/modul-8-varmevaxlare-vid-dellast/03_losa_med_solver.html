@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 8 · Sida 3 av 6 · Aktivitet</div>
       <h1>Lös en värmeväxlare vid dellast</h1>
       <p class="lead">Du ställer upp och löser ett icke-linjärt problem för en enda värmeväxlare. Samma teknik använder du för hela centralen i Projektarbete 2.</p>
-      <div class="badges"><span class="badge">cirka 25 minuter</span><span class="badge">Resultat: en löst dellastberäkning</span><span class="badge">Ingen inlämning</span></div>
+      <div class="badges"><span class="badge">cirka 30 minuter</span><span class="badge">Resultat: en löst dellastberäkning</span><span class="badge">Ingen inlämning</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -38,6 +38,11 @@
 <p><strong>Python:</strong> <code>scipy.optimize.brentq(fel, 0.3, 5)</code> eller <code>fsolve</code>. <strong>MATLAB:</strong> <code>fzero</code>.</p>
 <div class="notebox facit"><h3>Jämför med ett möjligt svar</h3><details><summary>Öppna facit efter att du har försökt själv</summary><ul><li>T<sub>s,ut</sub> = 35 + 120/(4,18 · 2,0) ≈ 49,4 °C.</li><li>Lösning: ṁ<sub>p</sub> ≈ 0,71 kg/s, T<sub>p,ut</sub> ≈ 39,4 °C och KA ≈ 8,9 kW/K.</li><li>Rimlighet: T<sub>p,ut</sub> ligger över sekundärsidans inlopp (35 °C), och KA är lägre än vid dimensionerande flöde, som väntat.</li></ul></details></div>
 <div class="notebox ok"><h3>Kontrollera kvaliteten på ditt svar</h3><div>Sätt in lösningen i båda sambanden. Ger de samma effekt? Ändra startvärdet. Hittar Solver samma lösning?</div></div>
+</div>
+<div class="panel">
+<h2>Exempel: så kan modellen se ut i Excel</h2>
+<div class="tablewrap"><table class="data"><caption>Exempel på cellstruktur för en växlare</caption><thead><tr><th scope="col">Cell</th><th scope="col">Innehåll</th><th scope="col">Typ</th></tr></thead><tbody><tr><th scope="row">B2</th><td>Effekt, 120 kW</td><td>Indata</td></tr><tr><th scope="row">B3 till B5</th><td>T<sub>p,in</sub>, T<sub>s,in</sub>, ṁ<sub>s</sub></td><td>Indata</td></tr><tr><th scope="row">B6</th><td>ṁ<sub>p</sub></td><td>Variabel som Solver ändrar</td></tr><tr><th scope="row">B7</th><td>T<sub>s,ut</sub> = B4 + B2/(4,18·B5)</td><td>Beräknad</td></tr><tr><th scope="row">B8</th><td>T<sub>p,ut</sub> = B3 − B2/(4,18·B6)</td><td>Beräknad</td></tr><tr><th scope="row">B9</th><td>KA = 11,0·(B6/1,20)^0,4</td><td>Beräknad</td></tr><tr><th scope="row">B10</th><td>ΔT<sub>lm</sub> ur B3, B7, B8 och B4</td><td>Beräknad</td></tr><tr><th scope="row">B11</th><td>Fel = B9·B10 − B2</td><td>Solver sätter till 0</td></tr></tbody></table></div>
+<p>Håll isär indata, variabler och beräknade celler, gärna med färg. Vid tavlan ska du kunna ändra en indatacell och visa att modellen löser om. Samma struktur skalas upp till tre växlare i Projektarbete 2.</p>
 </div>
   </div>
 </main>

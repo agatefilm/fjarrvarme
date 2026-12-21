@@ -20,7 +20,7 @@
       <div class="eyebrow">Modul 9 · Sida 2 av 3 · Projektarbete 2</div>
       <h1>D6: Granska en AI-lösning</h1>
       <p class="lead">En AI har dimensionerat radiatorväxlaren. Hitta, förklara och rätta felen.</p>
-      <div class="badges"><span class="badge">cirka 25 minuter</span><span class="badge">Delmål D6</span><span class="badge">Bilaga till inlämningen</span></div>
+      <div class="badges"><span class="badge">cirka 35 minuter</span><span class="badge">Delmål D6</span><span class="badge">Del av inlämningen</span></div>
     </div>
   </div>
   <div class="pagewrap bare">
@@ -29,9 +29,17 @@
 <div class="notebox"><h3>AI-genererad lösning (oredigerad)</h3><ol><li>”Radiatorkretsens flöde: ṁ<sub>s</sub> = 320 / (4,18 · 20) = 3,83 kg/s.”</li><li>”Primärflödet genom VVXR: ṁ<sub>p</sub> = 320 / (4,18 · (100 − 60)) = 1,91 kg/s.”</li><li>”Medeltemperaturdifferens: ΔT<sub>m</sub> = ((100 − 60) + (43 − 40)) / 2 = 21,5 K.”</li><li>”KA<sub>ref</sub> = 320 / 21,5 = 14,9 kW/K.”</li><li>”Vid 50 % last halveras primärflödet, och KA blir 14,9 · 0,5 = 7,4 kW/K.”</li></ol></div>
 </div>
 <div class="panel">
-<h2>Din uppgift</h2>
-<ol><li>Markera varje rad som rätt eller fel.</li><li>Förklara varje fel och hur du upptäckte det.</li><li>Rätta och ange korrekta värden.</li><li>Skriv granskningen på högst en halv sida och lägg den som bilaga.</li></ol>
+<h2>Del A: granska den givna lösningen</h2>
+<p>Ha din egen modell öppen. Granskningen bygger på att du redan har gjort D1 och D2.</p>
+<ol><li>Markera varje rad som rätt eller fel.</li><li>Förklara varje fel och hur du upptäckte det, med en rimlighetskontroll från delmålstabellen.</li><li>Rätta och ange var i din modell det rätta värdet finns.</li><li>Fyll i del A i granskningsprotokollet.</li></ol>
 <div class="notebox facit"><h3>Jämför med facit</h3><details><summary>Öppna facit efter att du har försökt själv</summary><ul><li><strong>Rad 1:</strong> rätt.</li><li><strong>Rad 2: fel temperaturer.</strong> Primärsidan går från 100 till 43 °C, inte till 60 °C (60 °C är sekundärsidans framledning). Rätt: 320/(4,18 · 57) ≈ 1,34 kg/s.</li><li><strong>Rad 3: fel medelvärde.</strong> Aritmetiskt medelvärde ger stort fel när ΔT1 = 40 K och ΔT2 = 3 K. Logaritmiskt: 37/ln(40/3) ≈ 14,3 K.</li><li><strong>Rad 4: följdfel.</strong> KA<sub>ref</sub> = 320/14,3 ≈ 22,4 kW/K.</li><li><strong>Rad 5: två fel.</strong> Primärflödet halveras inte automatiskt vid halv last, det är en del av lösningen. Och KA följer flödet med exponenten 0,4, inte linjärt: halverat flöde ger faktorn 0,5<sup>0,4</sup> ≈ 0,76.</li></ul></details></div>
+</div>
+<div class="panel">
+<h2>Del B: granska ditt eget AI-svar</h2>
+<p>Be Copilot lösa ett avgränsat steg, till exempel ekvationerna för radiatorväxlaren vid 50 % last. Använd ditt HB-konto. Ett exempel på en fråga:</p>
+<div class="notebox"><h3>Exempel på fråga till Copilot</h3><p>”En motströms värmeväxlare har KA = 22,4 kW/K vid primärflödet 1,34 kg/s, och KA följer flödet med exponenten 0,4. Ställ upp ekvationerna för att hitta primärflödet och primär returtemperatur när växlaren ska överföra 160 kW. Ange vilka storheter som är okända.”</p></div>
+<ol><li>Läs svaret och markera varje påstående och värde.</li><li>Jämför med din modell och med rimlighetskontrollerna i delmålstabellen.</li><li>Kontrollera särskilt: att obekanta och ekvationer är lika många, att ΔT<sub>lm</sub> räknas logaritmiskt och att KA inte antas vara konstant.</li><li>Fyll i del B i protokollet. Även ett helt korrekt AI-svar ska granskas: skriv då hur du kontrollerade det.</li></ol>
+<div class="notebox warn"><h3>Kom ihåg</h3><div>Skriv inte in personuppgifter. Uppgiftens data är fiktiva och får användas.</div></div>
 </div>
   </div>
 </main>
