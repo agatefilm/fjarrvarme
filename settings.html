@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inställningar (config.json)</title>
+<link rel="stylesheet" href="css/style.css?v=20261230">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="index.html" id="brand">Kurswebbplats</a></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">Inställningar</div><h1>Inställningar (config.json)</h1><p class="lead">Allt som ändras mellan kurser och kurstillfällen ligger i config.json. Sidan skriver inget själv: du laddar ner filerna och ersätter dem i sajtens mapp eller repo.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+<h2>Så gör du</h2>
+<ol>
+<li>Läs in en befintlig <code>config.json</code> nedan om du inte vill utgå från den som sajten använder nu.</li>
+<li>Redigera fälten. Förhandsvisningen längst ner uppdateras direkt.</li>
+<li>Ladda ner <strong>config.json</strong> och <strong>data/config.js</strong> och ersätt båda filerna (config.js används när sajten öppnas direkt från disk).</li>
+</ol>
+<p><label for="cfgfile">Läs in befintlig config.json: </label><input type="file" id="cfgfile" accept="application/json,.json"></p>
+</div>
+
+<form id="cfgform">
+<div class="panel">
+<h2>Kurs</h2>
+<p><label>Kurskod <input type="text" id="f_kod" data-path="kurs.kod"></label></p>
+<p><label>Kursnamn <input type="text" id="f_namn" data-path="kurs.namn"></label></p>
+<p><label>Kurstillfälle (t.ex. HT 2027) <input type="text" id="f_ar" data-path="kurs.ar"></label></p>
+<p><label>Högskolepoäng (t.ex. 4,5 hp) <input type="text" id="f_hp" data-path="kurs.hp"></label></p>
+<p><label>Senast uppdaterad (visas i sidfoten, t.ex. 14 december 2026) <input type="text" id="f_uppd" data-path="kurs.uppdaterad"></label></p>
+<p><label>Bas-URL för sajten (lämna tom om sajten ligger där den laddas, annars t.ex. https://användare.github.io/repo/) <input type="url" id="f_bas" data-path="kurs.bas_url" data-url></label></p>
+<p><label>Schema i KronoX <input type="url" id="f_kronox" data-path="kurs.kronox" data-url></label></p>
+</div>
+
+<div class="panel">
+<h2>Progression och quiz</h2>
+<p><label>Godkänt modulquiz, procent rätt (100 = alla rätt) <input type="number" min="1" max="100" id="f_pass" data-path="progression.quiz_godkand_procent" data-num></label></p>
+<p><label>Gräns för checkpoint i Canvas, procent (visas i texterna, styrs i Canvas) <input type="number" min="1" max="100" id="f_cp" data-path="progression.checkpoint_procent" data-num></label></p>
+<p><label>Tidigare lagringsnyckel att flytta progression från (lämna tom i en ny kurs) <input type="text" id="f_old" data-path="progression.tidigare_nyckel"></label></p>
+<p class="hint">Progressionen sparas lokalt i studentens webbläsare under en nyckel som bygger på sajtens adress, så två kurser på samma domän påverkar inte varandra.</p>
+</div>
+
+<div class="panel">
+<h2>Länkar till Canvas</h2>
+<p class="hint">Nyckeln används på sidorna som <code>data-canvas="nyckel"</code>. Etiketten visas på sidan med Canvas-länkar. Använd studentens vy av uppgiften (adressen utan <code>/edit</code>).</p>
+<table id="canvastable"><thead><tr><th scope="col">Nyckel</th><th scope="col">Etikett</th><th scope="col">Länk (https)</th><th scope="col"><span class="visually-hidden">Ta bort</span></th></tr></thead><tbody></tbody></table>
+<p><button type="button" class="btn secondary small" id="addcanvas">Lägg till länk</button></p>
+<p><label>Villkor i Canvas (påminnelse på sidan med Canvas-länkar) <textarea id="f_villkor" data-path="canvas_villkor" rows="2"></textarea></label></p>
+</div>
+
+<div class="panel">
+<h2>Video per modul (HB Play/Kaltura eller annan inbäddning)</h2>
+<p class="hint">Klistra in hela inbäddningskoden (<code>&lt;iframe …&gt;</code>) eller bara länken. Både <code>src</code> och <code>title</code> plockas ut automatiskt. Lämna tomt om video saknas; då visas en platshållare.</p>
+<table id="hbtable"><thead><tr><th scope="col">Modul</th><th scope="col">Modulens titel</th><th scope="col">Inbäddningskod eller länk</th><th scope="col">Filmens titel</th><th scope="col">Status</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="panel">
+<p><button type="button" class="btn" id="download">Ladda ner config.json</button>
+<button type="button" class="btn" id="downloadjs">Ladda ner data/config.js</button>
+<button type="button" class="btn secondary" id="copyall">Kopiera config.json</button></p>
+<p id="status" role="status" aria-live="polite"></p>
+<pre id="preview"></pre>
+</div>
+</form>
+</div></main>
+<footer class="site-foot"><a href="index.html">Tillbaka till sajten</a> · <a href="canvas_lankar.html">Canvas-länkar</a></footer>
+<script>
+(function () {
+  "use strict";
+  var config = null, modulesData = null;
+  function get(obj, path) { return path.split(".").reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : ""; }, obj); }
+  function set(obj, path, val) { var p = path.split("."), o = obj; for (var i = 0; i < p.length - 1; i++) { o[p[i]] = o[p[i]] || {}; o = o[p[i]]; } o[p[p.length - 1]] = val; }
+  function isHttps(v) { return v === "" || /^https:\/\//i.test(v); }
+  function extractEmbed(v) {
+    v = (v || "").trim();
+    var m = /<iframe[^>]*\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(v);
+    if (m) v = m[1] || m[2] || "";
+    return v.replace(/&amp;/g, "&");
+  }
+  function extractEmbedTitle(v) {
+    var m = /<iframe[^>]*\stitle\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(v || "");
+    return m ? (m[1] || m[2] || "") : "";
+  }
+  function status(msg) { document.getElementById("status").textContent = msg; }
+  function el(tag, attrs, txt) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (txt !== undefined) e.textContent = txt; return e; }
+  function validate(inp) {
+    var ok = isHttps(extractEmbed(inp.value));
+    inp.classList.toggle("invalid", !ok);
+    if (inp.hasAttribute("aria-label") || inp.id) inp.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+  function canvasRow(key, label, url) {
+    var tr = el("tr");
+    var k = el("input", { type: "text", class: "c-key", "aria-label": "Nyckel" }); k.value = key || "";
+    var l = el("input", { type: "text", class: "c-label", "aria-label": "Etikett" }); l.value = label || "";
+    var u = el("input", { type: "url", class: "c-url", "aria-label": "Länk" }); u.value = url || "";
+    u.addEventListener("input", function () { validate(u); });
+    var rm = el("button", { type: "button", class: "btn secondary small" }, "Ta bort");
+    rm.addEventListener("click", function () { tr.remove(); updatePreview(); });
+    [k, l, u, rm].forEach(function (x) { var td = el("td"); td.appendChild(x); tr.appendChild(td); });
+    document.querySelector("#canvastable tbody").appendChild(tr);
+    validate(u);
+  }
+  function fillForm() {
+    document.querySelectorAll("[data-path]").forEach(function (inp) { inp.value = get(config, inp.getAttribute("data-path")); if (inp.hasAttribute("data-url")) validate(inp); });
+    var brand = document.getElementById("brand");
+    if (config.kurs && (config.kurs.kod || config.kurs.namn)) brand.textContent = [config.kurs.kod, config.kurs.namn].filter(Boolean).join(" · ");
+    document.querySelector("#canvastable tbody").innerHTML = "";
+    var labels = config.canvas_etiketter || {};
+    Object.keys(config.canvas || {}).forEach(function (key) { canvasRow(key, labels[key] || "", config.canvas[key]); });
+    var tbody = document.querySelector("#hbtable tbody");
+    tbody.innerHTML = "";
+    (modulesData.moduler || []).forEach(function (m) {
+      var tr = el("tr");
+      var entry = (config.hb_play && config.hb_play["modul-" + m.num]) || {};
+      var inp = el("textarea", { id: "f_hb_embed_" + m.num, rows: "2", "aria-label": "Inbäddning för Modul " + m.num });
+      inp.value = typeof entry === "object" ? (entry.url || "") : (entry || "");
+      var inpT = el("input", { type: "text", id: "f_hb_titel_" + m.num, "aria-label": "Filmens titel för Modul " + m.num });
+      inpT.value = typeof entry === "object" ? (entry.titel || "") : "";
+      var st = el("td", { class: "status" });
+      function upd() {
+        var u = extractEmbed(inp.value);
+        var t = extractEmbedTitle(inp.value);
+        if (t) inpT.value = t;
+        validate(inp);
+        st.textContent = inp.value ? (isHttps(u) ? "länk finns" : "ogiltig (https krävs)") : "saknas";
+        st.className = "status " + (inp.value && isHttps(u) ? "ok" : "missing");
+      }
+      inp.addEventListener("input", upd);
+      [el("td", {}, "Modul " + m.num), el("td", {}, m.titel)].forEach(function (td) { tr.appendChild(td); });
+      var td3 = el("td"); td3.appendChild(inp); tr.appendChild(td3);
+      var td4 = el("td"); td4.appendChild(inpT); tr.appendChild(td4);
+      tr.appendChild(st);
+      tbody.appendChild(tr);
+      upd();
+    });
+  }
+  function readForm() {
+    document.querySelectorAll("[data-path]").forEach(function (inp) {
+      var v = inp.value.trim();
+      if (inp.hasAttribute("data-num")) v = v === "" ? "" : Number(v);
+      set(config, inp.getAttribute("data-path"), v);
+    });
+    var canvas = {}, labels = {};
+    document.querySelectorAll("#canvastable tbody tr").forEach(function (tr) {
+      var k = tr.querySelector(".c-key").value.trim().replace(/[^a-z0-9_]/gi, "_");
+      if (!k) return;
+      canvas[k] = tr.querySelector(".c-url").value.trim();
+      var l = tr.querySelector(".c-label").value.trim();
+      if (l) labels[k] = l;
+    });
+    config.canvas = canvas;
+    config.canvas_etiketter = labels;
+    config.hb_play = config.hb_play || {};
+    (modulesData.moduler || []).forEach(function (m) {
+      config.hb_play["modul-" + m.num] = {
+        url: extractEmbed(document.getElementById("f_hb_embed_" + m.num).value),
+        titel: document.getElementById("f_hb_titel_" + m.num).value.trim()
+      };
+    });
+  }
+  function allValid() {
+    var ok = true;
+    document.querySelectorAll("[data-url], .c-url, #hbtable textarea").forEach(function (inp) { if (!validate(inp)) ok = false; });
+    return ok;
+  }
+  function updatePreview() { readForm(); document.getElementById("preview").textContent = JSON.stringify(config, null, 2); }
+  function download(name, text, type) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+  function loadJSON(url, fallbackGlobal, fallbackSrc) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = fallbackSrc;
+        s.onload = function () { window[fallbackGlobal] ? resolve(JSON.parse(JSON.stringify(window[fallbackGlobal]))) : reject(new Error("saknas")); };
+        s.onerror = function () { reject(new Error("kunde inte läsa " + url)); };
+        document.head.appendChild(s);
+      });
+    });
+  }
+  Promise.all([loadJSON("config.json", "KURS_CONFIG", "data/config.js"), loadJSON("data/modules.json", "KURS_MODULES", "data/modules.js")]).then(function (res) {
+    config = res[0]; modulesData = res[1];
+    fillForm();
+    document.getElementById("cfgfile").addEventListener("change", function (ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { try { config = JSON.parse(rd.result); fillForm(); updatePreview(); status("Läste in " + f.name); } catch (e) { status("Kunde inte läsa filen: " + e.message); } };
+      rd.readAsText(f);
+    });
+    document.getElementById("cfgform").addEventListener("input", updatePreview);
+    document.getElementById("addcanvas").addEventListener("click", function () { canvasRow("", "", ""); });
+    document.getElementById("download").addEventListener("click", function () {
+      readForm();
+      if (!allValid()) { status("Rätta ogiltiga länkar (https krävs) först."); return; }
+      download("config.json", JSON.stringify(config, null, 2) + "\n", "application/json");
+      status("config.json nedladdad. Ersätt filen i sajtens rotmapp, och ladda även ner data/config.js.");
+    });
+    document.getElementById("downloadjs").addEventListener("click", function () {
+      readForm();
+      if (!allValid()) { status("Rätta ogiltiga länkar (https krävs) först."); return; }
+      download("config.js", "window.KURS_CONFIG=" + JSON.stringify(config) + ";\n", "text/javascript");
+      status("config.js nedladdad. Lägg den i mappen data/.");
+    });
+    document.getElementById("copyall").addEventListener("click", function () {
+      readForm();
+      var text = JSON.stringify(config, null, 2);
+      var done = function () { status("Kopierad till urklipp."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { status("Kunde inte kopiera automatiskt, markera texten i rutan nedan."); }
+        document.body.removeChild(ta);
+      }
+    });
+    updatePreview();
+  }).catch(function (e) { status("Kunde inte läsa config.json eller data/modules.json: " + e.message); });
+})();
+</script>
+</body>
+</html>
